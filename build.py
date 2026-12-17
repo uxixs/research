@@ -18,6 +18,9 @@ KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
 HEAD_COMMON = f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
 <link rel="stylesheet" href="{KATEX}katex.min.css">
 <script defer src="{KATEX}katex.min.js"></script>
 <script defer src="{KATEX}contrib/auto-render.min.js"

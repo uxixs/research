@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -22,45 +25,49 @@
 <meta name="citation_abstract_html_url" content="https://uxixs.github.io/research/inner-layers-abp-permanent/">
 <meta name="description" content="Let $\mathrm{Perm}_n=u^TM_1\cdots M_{n-2}v$ be an exact homogeneous algebraic branching program (ABP) with layer widths $w_1,\dots,w_{n-1}$. We prove three results. (A) If $n\ge4$ and $w_1=w_{n-1}=n$, then every inner layer has width at least $2n-2$. (R) Every linear subspace of codimension at most ">
 <link rel="canonical" href="https://uxixs.github.io/research/inner-layers-abp-permanent/">
-<style>body{margin:0;background:#fff;color:#000;font:16px/1.5 "Times New Roman",Times,serif}
-a{color:#00e}a:visited{color:#551a8b}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px}
-.bar{border-bottom:1px solid #999;padding:6px 0;font-size:15px}
-.bar .wrap{display:flex;justify-content:space-between}
-.bar .home{color:#000;font-weight:bold;text-decoration:none}
-.bar nav a{margin-left:14px}
-.hero{padding:14px 0 0}
+<style>:root{--fg:#1f1f1f;--fg2:#4a4a4a;--mu:#7a7a7a;--rule:#d9d6cf;--ln:#1d4e89;--bg:#fcfcfa}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Source Serif 4","Source Serif Pro",Charter,Georgia,serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern","liga","onum"}
+a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+.bar{padding:22px 0 0}
+.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.bar .home{color:var(--fg);font-weight:600;letter-spacing:.01em}
+.bar nav a{margin-left:18px;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:var(--fg2)}
+.hero{padding:26px 0 0}
 .eyebrow{display:none}
-.hero h1{font-size:28px;margin:0 0 6px}
-.hero p{margin:0}
-.sec{font-size:20px;font-weight:bold;border-bottom:1px solid #999;margin:24px 0 8px;padding-bottom:2px}
-.paper-card{display:block;color:#000;text-decoration:none;padding:8px 0 12px;border-bottom:1px dotted #bbb}
-.paper-card .t{font-weight:bold;color:#00e;text-decoration:underline;margin:0}
-.paper-card .a{margin:2px 0 0}
-.paper-card .x{margin:4px 0 0;font-size:15px;color:#333;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{font-size:14px;color:#555;margin-top:4px}
-.meta span+span::before{content:" | "}
-.head{padding:18px 0 0}
-.head .eyebrow{display:block;font-size:14px;color:#555;margin:0 0 6px}
-.head h1{font-size:26px;line-height:1.25;margin:0}
-.authors{font-size:18px;margin:10px 0 0}
-.inst{margin:0;color:#555}
-.actions{margin:12px 0 4px}
-.btn{margin-right:10px;font-size:16px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:#00e;text-decoration:underline}
-.btn::before{content:"[";color:#000}.btn::after{content:"]";color:#000}
-.card{margin-top:22px}
-.card h2{font-size:20px;border-bottom:1px solid #999;margin:0 0 8px;padding-bottom:2px}
-.abstract p{margin:0 0 .8em}
-dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}
-dl.facts dt{font-weight:bold}dl.facts dd{margin:0;word-break:break-word}
-.kw{margin-top:8px;font-size:15px}.kw::before{content:"Keywords: ";font-weight:bold}
+.hero p{margin:0;color:var(--fg2);font-style:italic}
+.toc{font-size:15px;margin:10px 0 0;color:var(--mu)}
+.sec{font-variant:small-caps;letter-spacing:.08em;font-size:17px;color:var(--fg2);margin:38px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.paper-card{display:block;color:inherit;padding:16px 0 18px;border-bottom:1px solid #ecebe6}
+.paper-card:hover{text-decoration:none}
+.paper-card .t{font-size:19px;line-height:1.35;font-weight:600;margin:0;color:var(--fg)}
+.paper-card:hover .t{color:var(--ln)}
+.paper-card .x{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--fg2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13.5px;color:var(--mu);margin-top:8px;letter-spacing:.01em}
+.meta span+span::before{content:"·";margin:0 7px}
+.head{padding:34px 0 0}
+.head .eyebrow{display:block;font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:var(--mu);margin:0 0 10px}
+.head h1{font-size:28px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.005em}
+.inst{margin:0;color:var(--mu)}
+.actions{margin:16px 0 0;font-size:16px}
+.btn{margin-right:14px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ln)}
+.btn::before{content:"[";color:var(--mu)}.btn::after{content:"]";color:var(--mu)}
+.card{margin-top:34px}
+.card h2{font-variant:small-caps;letter-spacing:.08em;font-size:17px;font-weight:600;color:var(--fg2);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.abstract p{margin:0 0 .9em;hyphens:auto;-webkit-hyphens:auto}
+@media (min-width:640px){.abstract p{text-align:justify}}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;margin:0;font-size:16px}
+dl.facts dt{color:var(--mu)}dl.facts dd{margin:0;word-break:break-word}
+.kw{margin-top:10px;font-size:15px;color:var(--fg2)}.kw::before{content:"Keywords. ";font-style:italic;color:var(--mu)}
 .kw span+span::before{content:", "}
-.cite-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #999;margin-bottom:8px}
-.cite-h h2{border:0;margin:0;padding:0}
+.cite-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.cite-h h2{border:0;margin:0;padding:0 0 6px}
 .copy{font-size:14px}
-pre{font:13px/1.45 "Courier New",Courier,monospace;background:#f4f4f4;border:1px solid #ccc;padding:8px;margin:0;overflow-x:auto}
-footer{max-width:748px;margin-left:auto;margin-right:auto;padding-left:0;border-top:1px solid #999;margin-top:30px;padding:8px 16px 40px;font-size:14px;color:#555}
-.toc{font-size:15px;margin:14px 0 0}
+pre{font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#f4f3ef;border:1px solid #e6e4dd;border-radius:3px;padding:12px 14px;margin:0;overflow-x:auto;color:#333}
+footer{max-width:680px;margin:48px auto 0;padding:14px 22px 56px;font-size:14px;color:var(--mu)}
+footer a{color:var(--mu)}
+.katex{font-size:1.04em}
 </style>
 </head>
 <body>
