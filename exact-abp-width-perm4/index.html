@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<title>The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six</title>
+<meta name="citation_title" content="The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_online_date" content="2026/12">
+<meta name="citation_keywords" content="algebraic branching programs">
+<meta name="citation_keywords" content="permanent">
+<meta name="citation_keywords" content="algebraic complexity theory">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://uxixs.github.io/research/exact-abp-width-perm4/paper.pdf">
+<meta name="citation_abstract_html_url" content="https://uxixs.github.io/research/exact-abp-width-perm4/">
+<meta name="description" content="We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\times4$ permanent over $\mathbb{C}$: $w(\mathrm{Perm}_4)=6$. The upper bound is Nisan&#x27;s construction, whose middle layer is indexed by the $\binom{4}{2}=6$ two-element subsets of the columns. For the l">
+<link rel="canonical" href="https://uxixs.github.io/research/exact-abp-width-perm4/">
+<style>:root{--fg:#1d1d1f;--mu:#6e6e73;--ln:#2a5db0;--bg:#fff;--bd:#e5e5ea}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8ed;--mu:#98989d;--ln:#7aa7ff;--bg:#161618;--bd:#2c2c2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline}
+nav{font:14px/1 system-ui,sans-serif;margin-bottom:28px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 14px;font-weight:600}
+h2{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:36px 0 12px}
+.authors{font-size:1.1rem;margin:0}.inst{color:var(--mu);margin:2px 0 0}
+.date,.links,.kw,.m{font:15px/1.5 system-ui,sans-serif;color:var(--mu)}
+.date{margin:14px 0 4px}.links{margin:0}
+pre{font:13px/1.5 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--fg) 5%,transparent);border:1px solid var(--bd);border-radius:8px;padding:14px;overflow-x:auto}
+.list{list-style:none;padding:0;margin:32px 0 0}.list li{padding:18px 0;border-top:1px solid var(--bd)}
+.t{font-size:1.15rem;line-height:1.4;color:var(--fg)}.m{margin-top:6px}
+footer{margin-top:48px;font:14px system-ui,sans-serif;color:var(--mu)}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">&larr; Papers</a></nav>
+<h1>The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six</h1>
+
+<p class="date">2026-12 &middot; Preprint</p>
+<p class="links"><a href="paper.pdf">PDF</a> &middot; <a href="https://github.com/uxixs/Perm4">Lean 4 code</a></p>
+<h2>Abstract</h2>
+<p>We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\times4$ permanent over $\mathbb{C}$: $w(\mathrm{Perm}_4)=6$. The upper bound is Nisan&#x27;s construction, whose middle layer is indexed by the $\binom{4}{2}=6$ two-element subsets of the columns. For the lower bound we start from an arbitrary width-5 program and normalize its outer layers so that they match the Laplace expansion $\mathrm{Perm}_4=r_1^{\mathsf{T}}T\,r_4$ along the first and fourth rows, where $T$ is a symmetric $4\times4$ matrix of bilinear forms with $\det T=-4F_8$. If the two remaining outer linear forms $\ell_0,\mu_0$ are linearly dependent, then $T$ or its restriction to a hyperplane factors through width 5, and we show that no such factorization exists. If they are independent, we find orthogonal kernel vectors of the two middle factors on the 6-space $\{\ell_0=\mu_0=0\}$; this forces $F_8$ to vanish there, which happens only on sixteen coordinate subspaces, and on each of them a direct analysis rules out this configuration. Every step is formalized in Lean 4 with Mathlib, with no $\texttt{sorry}$ and only the standard axioms.</p>
+<p class="kw"><b>Keywords:</b> algebraic branching programs, permanent, algebraic complexity theory</p>
+<h2>Cite</h2>
+<pre>@misc{exactabpwidthperm42026,
+  title  = {The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six},
+  year   = {2026},
+  url    = {https://uxixs.github.io/research/exact-abp-width-perm4/}
+}</pre>
+</main>
+</body>
+</html>

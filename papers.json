@@ -1,0 +1,35 @@
+[
+  {
+    "id": "exact-abp-width-perm4",
+    "title": "The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six",
+    "year": 2026,
+    "month": 12,
+    "venue": "Preprint",
+    "abstract": "We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\\times4$ permanent over $\\mathbb{C}$: $w(\\mathrm{Perm}_4)=6$. The upper bound is Nisan's construction, whose middle layer is indexed by the $\\binom{4}{2}=6$ two-element subsets of the columns. For the lower bound we start from an arbitrary width-5 program and normalize its outer layers so that they match the Laplace expansion $\\mathrm{Perm}_4=r_1^{\\mathsf{T}}T\\,r_4$ along the first and fourth rows, where $T$ is a symmetric $4\\times4$ matrix of bilinear forms with $\\det T=-4F_8$. If the two remaining outer linear forms $\\ell_0,\\mu_0$ are linearly dependent, then $T$ or its restriction to a hyperplane factors through width 5, and we show that no such factorization exists. If they are independent, we find orthogonal kernel vectors of the two middle factors on the 6-space $\\{\\ell_0=\\mu_0=0\\}$; this forces $F_8$ to vanish there, which happens only on sixteen coordinate subspaces, and on each of them a direct analysis rules out this configuration. Every step is formalized in Lean 4 with Mathlib, with no $\\texttt{sorry}$ and only the standard axioms.",
+    "keywords": [
+      "algebraic branching programs",
+      "permanent",
+      "algebraic complexity theory"
+    ],
+    "doi": "",
+    "code": "https://github.com/uxixs/Perm4",
+    "authors": []
+  },
+  {
+    "id": "border-width-permanent",
+    "title": "A Border Lower Bound for the Homogeneous ABP Width of the Permanent",
+    "year": 2026,
+    "month": 12,
+    "venue": "Preprint",
+    "abstract": "Let $\\underline w(f)$ denote the border width of homogeneous algebraic branching programs computing a form $f$: the least $w$ such that $f$ is a coefficientwise limit of polynomials $u^TM_1\\cdots M_{d-2}v$, where all entries are linear forms and all inner dimensions are at most $w$. We prove that $\\underline w(\\mathrm{Perm}_n)\\ge n+1$ for every $n\\ge4$. In particular $\\underline w(\\mathrm{Perm}_4)\\ge5$.\n\nThe proof first shows that the two outer layers of any approximating family converge to a single coordinate row. A mixed second derivative then turns the problem into a factorization $T^{(n)}=\\lim\\prod_{m=1}^{n-2}\\bar\\alpha_m$ of an explicit $n\\times n$ matrix of subpermanents. The contradiction comes from two facts: $\\det T^{(n)}$ is absolutely irreducible, and products of forms of fixed degrees constitute a closed set. We prove the irreducibility for all $n$ through a closed formula on a linear slice. The argument does not apply to the determinant, and it stops at width $n+1$; we explain both.\n\nThe bound exceeds the trivial bound $n$ by one. For large $n$ it is weaker than what follows from the recent $\\Omega(n^3)$ lower bound for border determinantal complexity. Its interest lies in small $n$ and in the shortness of the argument.",
+    "keywords": [
+      "algebraic branching programs",
+      "border complexity",
+      "permanent",
+      "geometric complexity theory"
+    ],
+    "doi": "",
+    "code": "",
+    "authors": []
+  }
+]
