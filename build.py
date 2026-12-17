@@ -35,6 +35,19 @@ def authors_of(p):
     return p.get("authors") or SITE.get("authors") or []
 
 
+ICON = {
+    "pdf": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    "doi": '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+    "code": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+    "cite": '<path d="M10 11H6.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 6.5 6h2A1.5 1.5 0 0 1 10 7.5V12c0 3-1.5 5-4.5 6"/><path d="M19 11h-3.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 15.5 6h2A1.5 1.5 0 0 1 19 7.5V12c0 3-1.5 5-4.5 6"/>',
+}
+
+
+def icon(name):
+    return (f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg>')
+
+
 def slug(t):
     return "".join(c.lower() if c.isalnum() else "-" for c in t).strip("-")
 
@@ -81,12 +94,12 @@ def paper_page(p, css):
         author_line += f'<p class="inst">{e("; ".join(insts))}</p>'
 
     abstract = "".join(f"<p>{e(par)}</p>" for par in p["abstract"].split("\n\n"))
-    btns = [f'<a class="btn primary" href="{e(pdf)}">PDF</a>']
+    btns = [f'<a class="btn" href="{e(pdf)}">{icon("pdf")}PDF</a>']
     if p.get("doi"):
-        btns.append(f'<a class="btn" href="https://doi.org/{e(p["doi"])}">DOI</a>')
+        btns.append(f'<a class="btn" href="https://doi.org/{e(p["doi"])}">{icon("doi")}DOI</a>')
     if p.get("code"):
-        btns.append(f'<a class="btn" href="{e(p["code"])}">Lean 4 code</a>')
-    btns.append('<a class="btn" href="#cite">Cite</a>')
+        btns.append(f'<a class="btn" href="{e(p["code"])}">{icon("code")}Lean 4 code</a>')
+    btns.append(f'<a class="btn" href="#cite">{icon("cite")}Cite</a>')
 
     facts = [("Published", f'{MONTHS[p["month"]]} {p["year"]}'), ("Type", e(p.get("venue") or "Preprint"))]
     if p.get("doi"):

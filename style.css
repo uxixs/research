@@ -24,8 +24,10 @@ a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline;text-un
 .head h1{font-size:28px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.005em}
 .inst{margin:0;color:var(--mu)}
 .actions{margin:16px 0 0;font-size:16px}
-.btn{margin-right:14px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ln)}
-.btn::before{content:"[";color:var(--mu)}.btn::after{content:"]";color:var(--mu)}
+.actions{display:flex;flex-wrap:wrap;gap:6px 20px}
+.btn{display:inline-flex;align-items:center;gap:.32em;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ln);white-space:nowrap}
+.ic{width:.95em;height:.95em;flex:none;position:relative;top:-.06em}
+.copy::before{content:"[";color:var(--mu)}.copy::after{content:"]";color:var(--mu)}
 .card{margin-top:34px}
 .card h2{font-variant:small-caps;letter-spacing:.08em;font-size:17px;font-weight:600;color:var(--fg2);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .abstract p{margin:0 0 .9em;hyphens:auto;-webkit-hyphens:auto}
