@@ -241,7 +241,8 @@ def subjects_page(css):
         for c, name in codes.items():
             k = cnt.get(c, 0)
             label = f'<b>{c}</b> {e(name)} <span class="n">({k})</span>'
-            body.append(f'<li><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty">{label}</li>')
+            tip = e(f"{c} {name} ({k})", quote=True)
+            body.append(f'<li title="{tip}"><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty" title="{tip}">{label}</li>')
         body.append("</ul></section>")
     return page("Subjects", BASE + "subjects/", "Subjects of the papers.", css, "\n".join(body), "")
 
