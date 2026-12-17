@@ -23,6 +23,8 @@ HEAD_COMMON = f"""<meta charset="utf-8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/600.css">
 <link rel="stylesheet" href="{KATEX}katex.min.css">
 <script defer src="{KATEX}katex.min.js"></script>
 <script defer src="{KATEX}contrib/auto-render.min.js"
