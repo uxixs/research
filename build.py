@@ -233,16 +233,16 @@ def index_page(css):
 def subjects_page(css):
     cnt = counts()
     body = ['<header class="head"><h1>Subjects</h1></header>',
-            '<p class="lead">Subjects follow the arXiv taxonomy. Each paper has a primary subject and may be cross-listed.</p>']
+            '<p class="lead">Each paper has a primary subject and may be cross-listed.</p>']
     for arch, codes in TAXONOMY.items():
-        n = sum(cnt.get(c, 0) for c in codes)
-        body.append(f'<h2 class="arch">{e(arch)}</h2><ul class="subj">')
+        n = sum(1 for p in PAPERS if any(c in codes for c in p.get("subjects", [])))
+        body.append(f'<details class="archbox"{" open" if n else ""}><summary class="arch">{e(arch)} <span class="n">({n})</span></summary><ul class="subj">')
         for c, name in codes.items():
             k = cnt.get(c, 0)
             label = f'<b>{c}</b> {e(name)} <span class="n">({k})</span>'
             body.append(f'<li><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty">{label}</li>')
-        body.append("</ul>")
-    return page("Subjects", BASE + "subjects/", "Subjects of the papers, following the arXiv taxonomy.", css, "\n".join(body), "")
+        body.append("</ul></details>")
+    return page("Subjects", BASE + "subjects/", "Subjects of the papers.", css, "\n".join(body), "")
 
 
 def page(title, url, desc, css, body, js):

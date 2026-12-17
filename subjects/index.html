@@ -12,7 +12,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 <title>Subjects</title>
-<meta name="description" content="Subjects of the papers, following the arXiv taxonomy.">
+<meta name="description" content="Subjects of the papers.">
 <link rel="canonical" href="https://uxixs.github.io/research/subjects/">
 <style>:root{--fg:#1f1f1f;--fg2:#4a4a4a;--mu:#7a7a7a;--rule:#d9d6cf;--ln:#1d4e89;--bg:#fcfcfa}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Source Serif 4","Source Serif Pro",Charter,Georgia,serif;
@@ -73,7 +73,13 @@ footer a{color:var(--mu)}
 .tag.on{background:var(--ln);color:#fff;border-color:var(--ln)}
 #none{color:var(--mu);font-style:italic;margin:24px 0 0}
 .lead{color:var(--fg2);margin:12px 0 0}
-.arch{font-size:20px;font-weight:600;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.archbox{margin:22px 0 0}
+.arch{font-size:20px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--rule);cursor:pointer;list-style:none}
+.arch::-webkit-details-marker{display:none}
+.arch::before{content:"\25B8";display:inline-block;width:1em;color:var(--mu);font-size:.8em}
+.archbox[open]>.arch::before{transform:rotate(90deg)}
+.arch .n{font-weight:400;font-size:16px;color:var(--mu)}
+.archbox .subj{margin-top:8px}
 .subj{list-style:none;padding:0;margin:0}
 .subj li{padding:3px 0}
 .subj b{font-weight:600;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;color:var(--ln)}
@@ -87,27 +93,178 @@ footer a{color:var(--mu)}
 <div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Papers</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/research/subjects/">Subjects</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
 <main class="wrap">
 <header class="head"><h1>Subjects</h1></header>
-<p class="lead">Subjects follow the arXiv taxonomy. Each paper has a primary subject and may be cross-listed.</p>
-<h2 class="arch">Computer Science</h2><ul class="subj">
-<li><a href="https://uxixs.github.io/research/?s=cs.CC"><b>cs.CC</b> Computational Complexity <span class="n">(3)</span></a></li>
-<li class="empty"><b>cs.DS</b> Data Structures and Algorithms <span class="n">(0)</span></li>
-<li><a href="https://uxixs.github.io/research/?s=cs.LO"><b>cs.LO</b> Logic in Computer Science <span class="n">(1)</span></a></li>
-<li class="empty"><b>cs.SC</b> Symbolic Computation <span class="n">(0)</span></li>
-<li class="empty"><b>cs.LG</b> Machine Learning <span class="n">(0)</span></li>
+<p class="lead">Each paper has a primary subject and may be cross-listed.</p>
+<details class="archbox" open><summary class="arch">Computer Science <span class="n">(3)</span></summary><ul class="subj">
 <li class="empty"><b>cs.AI</b> Artificial Intelligence <span class="n">(0)</span></li>
-</ul>
-<h2 class="arch">Mathematics</h2><ul class="subj">
+<li class="empty"><b>cs.AR</b> Hardware Architecture <span class="n">(0)</span></li>
+<li><a href="https://uxixs.github.io/research/?s=cs.CC"><b>cs.CC</b> Computational Complexity <span class="n">(3)</span></a></li>
+<li class="empty"><b>cs.CE</b> Computational Engineering, Finance, and Science <span class="n">(0)</span></li>
+<li class="empty"><b>cs.CG</b> Computational Geometry <span class="n">(0)</span></li>
+<li class="empty"><b>cs.CL</b> Computation and Language <span class="n">(0)</span></li>
+<li class="empty"><b>cs.CR</b> Cryptography and Security <span class="n">(0)</span></li>
+<li class="empty"><b>cs.CV</b> Computer Vision and Pattern Recognition <span class="n">(0)</span></li>
+<li class="empty"><b>cs.CY</b> Computers and Society <span class="n">(0)</span></li>
+<li class="empty"><b>cs.DB</b> Databases <span class="n">(0)</span></li>
+<li class="empty"><b>cs.DC</b> Distributed, Parallel, and Cluster Computing <span class="n">(0)</span></li>
+<li class="empty"><b>cs.DL</b> Digital Libraries <span class="n">(0)</span></li>
+<li class="empty"><b>cs.DM</b> Discrete Mathematics <span class="n">(0)</span></li>
+<li class="empty"><b>cs.DS</b> Data Structures and Algorithms <span class="n">(0)</span></li>
+<li class="empty"><b>cs.ET</b> Emerging Technologies <span class="n">(0)</span></li>
+<li class="empty"><b>cs.FL</b> Formal Languages and Automata Theory <span class="n">(0)</span></li>
+<li class="empty"><b>cs.GL</b> General Literature <span class="n">(0)</span></li>
+<li class="empty"><b>cs.GR</b> Graphics <span class="n">(0)</span></li>
+<li class="empty"><b>cs.GT</b> Computer Science and Game Theory <span class="n">(0)</span></li>
+<li class="empty"><b>cs.HC</b> Human-Computer Interaction <span class="n">(0)</span></li>
+<li class="empty"><b>cs.IR</b> Information Retrieval <span class="n">(0)</span></li>
+<li class="empty"><b>cs.IT</b> Information Theory <span class="n">(0)</span></li>
+<li class="empty"><b>cs.LG</b> Machine Learning <span class="n">(0)</span></li>
+<li><a href="https://uxixs.github.io/research/?s=cs.LO"><b>cs.LO</b> Logic in Computer Science <span class="n">(1)</span></a></li>
+<li class="empty"><b>cs.MA</b> Multiagent Systems <span class="n">(0)</span></li>
+<li class="empty"><b>cs.MM</b> Multimedia <span class="n">(0)</span></li>
+<li class="empty"><b>cs.MS</b> Mathematical Software <span class="n">(0)</span></li>
+<li class="empty"><b>cs.NA</b> Numerical Analysis <span class="n">(0)</span></li>
+<li class="empty"><b>cs.NE</b> Neural and Evolutionary Computing <span class="n">(0)</span></li>
+<li class="empty"><b>cs.NI</b> Networking and Internet Architecture <span class="n">(0)</span></li>
+<li class="empty"><b>cs.OH</b> Other Computer Science <span class="n">(0)</span></li>
+<li class="empty"><b>cs.OS</b> Operating Systems <span class="n">(0)</span></li>
+<li class="empty"><b>cs.PF</b> Performance <span class="n">(0)</span></li>
+<li class="empty"><b>cs.PL</b> Programming Languages <span class="n">(0)</span></li>
+<li class="empty"><b>cs.RO</b> Robotics <span class="n">(0)</span></li>
+<li class="empty"><b>cs.SC</b> Symbolic Computation <span class="n">(0)</span></li>
+<li class="empty"><b>cs.SD</b> Sound <span class="n">(0)</span></li>
+<li class="empty"><b>cs.SE</b> Software Engineering <span class="n">(0)</span></li>
+<li class="empty"><b>cs.SI</b> Social and Information Networks <span class="n">(0)</span></li>
+<li class="empty"><b>cs.SY</b> Systems and Control <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox" open><summary class="arch">Mathematics <span class="n">(2)</span></summary><ul class="subj">
 <li class="empty"><b>math.AC</b> Commutative Algebra <span class="n">(0)</span></li>
 <li><a href="https://uxixs.github.io/research/?s=math.AG"><b>math.AG</b> Algebraic Geometry <span class="n">(2)</span></a></li>
+<li class="empty"><b>math.AP</b> Analysis of PDEs <span class="n">(0)</span></li>
+<li class="empty"><b>math.AT</b> Algebraic Topology <span class="n">(0)</span></li>
+<li class="empty"><b>math.CA</b> Classical Analysis and ODEs <span class="n">(0)</span></li>
 <li class="empty"><b>math.CO</b> Combinatorics <span class="n">(0)</span></li>
-<li class="empty"><b>math.RT</b> Representation Theory <span class="n">(0)</span></li>
-<li class="empty"><b>math.NT</b> Number Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.CT</b> Category Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.CV</b> Complex Variables <span class="n">(0)</span></li>
+<li class="empty"><b>math.DG</b> Differential Geometry <span class="n">(0)</span></li>
+<li class="empty"><b>math.DS</b> Dynamical Systems <span class="n">(0)</span></li>
+<li class="empty"><b>math.FA</b> Functional Analysis <span class="n">(0)</span></li>
+<li class="empty"><b>math.GM</b> General Mathematics <span class="n">(0)</span></li>
+<li class="empty"><b>math.GN</b> General Topology <span class="n">(0)</span></li>
+<li class="empty"><b>math.GR</b> Group Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.GT</b> Geometric Topology <span class="n">(0)</span></li>
+<li class="empty"><b>math.HO</b> History and Overview <span class="n">(0)</span></li>
+<li class="empty"><b>math.IT</b> Information Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.KT</b> K-Theory and Homology <span class="n">(0)</span></li>
 <li class="empty"><b>math.LO</b> Logic <span class="n">(0)</span></li>
-</ul>
-<h2 class="arch">Economics</h2><ul class="subj">
-<li class="empty"><b>econ.TH</b> Theoretical Economics <span class="n">(0)</span></li>
+<li class="empty"><b>math.MG</b> Metric Geometry <span class="n">(0)</span></li>
+<li class="empty"><b>math.MP</b> Mathematical Physics <span class="n">(0)</span></li>
+<li class="empty"><b>math.NA</b> Numerical Analysis <span class="n">(0)</span></li>
+<li class="empty"><b>math.NT</b> Number Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.OA</b> Operator Algebras <span class="n">(0)</span></li>
+<li class="empty"><b>math.OC</b> Optimization and Control <span class="n">(0)</span></li>
+<li class="empty"><b>math.PR</b> Probability <span class="n">(0)</span></li>
+<li class="empty"><b>math.QA</b> Quantum Algebra <span class="n">(0)</span></li>
+<li class="empty"><b>math.RA</b> Rings and Algebras <span class="n">(0)</span></li>
+<li class="empty"><b>math.RT</b> Representation Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.SG</b> Symplectic Geometry <span class="n">(0)</span></li>
+<li class="empty"><b>math.SP</b> Spectral Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.ST</b> Statistics Theory <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Physics <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>astro-ph.CO</b> Cosmology and Nongalactic Astrophysics <span class="n">(0)</span></li>
+<li class="empty"><b>astro-ph.EP</b> Earth and Planetary Astrophysics <span class="n">(0)</span></li>
+<li class="empty"><b>astro-ph.GA</b> Astrophysics of Galaxies <span class="n">(0)</span></li>
+<li class="empty"><b>astro-ph.HE</b> High Energy Astrophysical Phenomena <span class="n">(0)</span></li>
+<li class="empty"><b>astro-ph.IM</b> Instrumentation and Methods for Astrophysics <span class="n">(0)</span></li>
+<li class="empty"><b>astro-ph.SR</b> Solar and Stellar Astrophysics <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.dis-nn</b> Disordered Systems and Neural Networks <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.mes-hall</b> Mesoscale and Nanoscale Physics <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.mtrl-sci</b> Materials Science <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.other</b> Other Condensed Matter <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.quant-gas</b> Quantum Gases <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.soft</b> Soft Condensed Matter <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.stat-mech</b> Statistical Mechanics <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.str-el</b> Strongly Correlated Electrons <span class="n">(0)</span></li>
+<li class="empty"><b>cond-mat.supr-con</b> Superconductivity <span class="n">(0)</span></li>
+<li class="empty"><b>gr-qc</b> General Relativity and Quantum Cosmology <span class="n">(0)</span></li>
+<li class="empty"><b>hep-ex</b> High Energy Physics - Experiment <span class="n">(0)</span></li>
+<li class="empty"><b>hep-lat</b> High Energy Physics - Lattice <span class="n">(0)</span></li>
+<li class="empty"><b>hep-ph</b> High Energy Physics - Phenomenology <span class="n">(0)</span></li>
+<li class="empty"><b>hep-th</b> High Energy Physics - Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math-ph</b> Mathematical Physics <span class="n">(0)</span></li>
+<li class="empty"><b>nlin.AO</b> Adaptation and Self-Organizing Systems <span class="n">(0)</span></li>
+<li class="empty"><b>nlin.CD</b> Chaotic Dynamics <span class="n">(0)</span></li>
+<li class="empty"><b>nlin.CG</b> Cellular Automata and Lattice Gases <span class="n">(0)</span></li>
+<li class="empty"><b>nlin.PS</b> Pattern Formation and Solitons <span class="n">(0)</span></li>
+<li class="empty"><b>nlin.SI</b> Exactly Solvable and Integrable Systems <span class="n">(0)</span></li>
+<li class="empty"><b>nucl-ex</b> Nuclear Experiment <span class="n">(0)</span></li>
+<li class="empty"><b>nucl-th</b> Nuclear Theory <span class="n">(0)</span></li>
+<li class="empty"><b>physics.acc-ph</b> Accelerator Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.ao-ph</b> Atmospheric and Oceanic Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.app-ph</b> Applied Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.atm-clus</b> Atomic and Molecular Clusters <span class="n">(0)</span></li>
+<li class="empty"><b>physics.atom-ph</b> Atomic Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.bio-ph</b> Biological Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.chem-ph</b> Chemical Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.class-ph</b> Classical Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.comp-ph</b> Computational Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.data-an</b> Data Analysis, Statistics and Probability <span class="n">(0)</span></li>
+<li class="empty"><b>physics.ed-ph</b> Physics Education <span class="n">(0)</span></li>
+<li class="empty"><b>physics.flu-dyn</b> Fluid Dynamics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.gen-ph</b> General Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.geo-ph</b> Geophysics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.hist-ph</b> History and Philosophy of Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.ins-det</b> Instrumentation and Detectors <span class="n">(0)</span></li>
+<li class="empty"><b>physics.med-ph</b> Medical Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.optics</b> Optics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.plasm-ph</b> Plasma Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.pop-ph</b> Popular Physics <span class="n">(0)</span></li>
+<li class="empty"><b>physics.soc-ph</b> Physics and Society <span class="n">(0)</span></li>
+<li class="empty"><b>physics.space-ph</b> Space Physics <span class="n">(0)</span></li>
+<li class="empty"><b>quant-ph</b> Quantum Physics <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Quantitative Biology <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>q-bio.BM</b> Biomolecules <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.CB</b> Cell Behavior <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.GN</b> Genomics <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.MN</b> Molecular Networks <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.NC</b> Neurons and Cognition <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.OT</b> Other Quantitative Biology <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.PE</b> Populations and Evolution <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.QM</b> Quantitative Methods <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.SC</b> Subcellular Processes <span class="n">(0)</span></li>
+<li class="empty"><b>q-bio.TO</b> Tissues and Organs <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Quantitative Finance <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>q-fin.CP</b> Computational Finance <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.EC</b> Economics <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.GN</b> General Finance <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.MF</b> Mathematical Finance <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.PM</b> Portfolio Management <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.PR</b> Pricing of Securities <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.RM</b> Risk Management <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.ST</b> Statistical Finance <span class="n">(0)</span></li>
+<li class="empty"><b>q-fin.TR</b> Trading and Market Microstructure <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Statistics <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>stat.AP</b> Applications <span class="n">(0)</span></li>
+<li class="empty"><b>stat.CO</b> Computation <span class="n">(0)</span></li>
+<li class="empty"><b>stat.ME</b> Methodology <span class="n">(0)</span></li>
+<li class="empty"><b>stat.ML</b> Machine Learning <span class="n">(0)</span></li>
+<li class="empty"><b>stat.OT</b> Other Statistics <span class="n">(0)</span></li>
+<li class="empty"><b>stat.TH</b> Statistics Theory <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Electrical Engineering and Systems Science <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>eess.AS</b> Audio and Speech Processing <span class="n">(0)</span></li>
+<li class="empty"><b>eess.IV</b> Image and Video Processing <span class="n">(0)</span></li>
+<li class="empty"><b>eess.SP</b> Signal Processing <span class="n">(0)</span></li>
+<li class="empty"><b>eess.SY</b> Systems and Control <span class="n">(0)</span></li>
+</ul></details>
+<details class="archbox"><summary class="arch">Economics <span class="n">(0)</span></summary><ul class="subj">
+<li class="empty"><b>econ.EM</b> Econometrics <span class="n">(0)</span></li>
 <li class="empty"><b>econ.GN</b> General Economics <span class="n">(0)</span></li>
-</ul>
+<li class="empty"><b>econ.TH</b> Theoretical Economics <span class="n">(0)</span></li>
+</ul></details>
 </main>
 <footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
 
