@@ -1,5 +1,26 @@
 [
   {
+    "id": "inner-layers-abp-permanent",
+    "title": "Inner layers of exact homogeneous algebraic branching programs for the permanent",
+    "year": 2026,
+    "month": 12,
+    "venue": "Preprint",
+    "abstract": "Let $\\mathrm{Perm}_n=u^TM_1\\cdots M_{n-2}v$ be an exact homogeneous algebraic branching program (ABP) with layer widths $w_1,\\dots,w_{n-1}$. We prove three results. (A) If $n\\ge4$ and $w_1=w_{n-1}=n$, then every inner layer has width at least $2n-2$. (R) Every linear subspace of codimension at most $2n-3$ on which $\\mathrm{Perm}_n$ vanishes lies in a space where one row or one column is zero; this is sharp. (B) For $n\\ge5$, every exact homogeneous ABP for $\\mathrm{Perm}_n$ has width at least $\\lceil(6n-4)/5\\rceil$. This improves the bound $n+1$ only from $n\\ge10$; for $5\\le n\\le9$ the two bounds agree. We also give a gcd identity for the Plücker coordinates of the first cut. The proofs rest on the result of Xie that the maximal permanents of a generic $k\\times(k+1)$ matrix form a regular sequence and that $\\operatorname{codim}\\mathrm{Crit}(\\mathrm{Perm}_m)=2m$; we use these as cited results. Submission draft; not yet refereed. The scripts for the computations in Section 10 are in the attached ZIP archive.",
+    "keywords": [
+      "algebraic branching programs",
+      "permanent",
+      "algebraic complexity theory"
+    ],
+    "doi": "10.5281/zenodo.25205647",
+    "code": "",
+    "authors": [
+      {
+        "name": "Kyuhwan Jeong"
+      }
+    ],
+    "pdf": "https://zenodo.org/records/25205647/files/inner-layers-homogeneous-abp-permanent.pdf?download=1"
+  },
+  {
     "id": "exact-abp-width-perm4",
     "title": "The exact homogeneous algebraic branching program width of the 4x4 permanent is six",
     "year": 2026,
