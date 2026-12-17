@@ -17,7 +17,7 @@ PAPERS = json.loads((ROOT / "papers.json").read_text(encoding="utf-8"))
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
 HEAD_COMMON = f"""<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="{KATEX}katex.min.css">
 <script defer src="{KATEX}katex.min.js"></script>
 <script defer src="{KATEX}contrib/auto-render.min.js"
@@ -90,7 +90,7 @@ def paper_page(p, css):
     facts_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     kw = ""
     if p.get("keywords"):
-        kw = '<div class="kw" style="margin-top:16px">' + "".join(f"<span>{e(k)}</span>" for k in p["keywords"]) + "</div>"
+        kw = '<div class="kw" >' + "".join(f"<span>{e(k)}</span>" for k in p["keywords"]) + "</div>"
 
     cite_auth = " and ".join(a["name"] for a in auth) if auth else ""
     bib = "@misc{" + (auth[0]["name"].split()[-1].lower() if auth else "") + str(p["year"]) + p["id"].split("-")[0] + ",\n"
