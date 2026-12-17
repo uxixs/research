@@ -236,12 +236,12 @@ def subjects_page(css):
             '<p class="lead">Each paper has a primary subject and may be cross-listed.</p>']
     for arch, codes in TAXONOMY.items():
         n = sum(1 for p in PAPERS if any(c in codes for c in p.get("subjects", [])))
-        body.append(f'<details class="archbox"{" open" if n else ""}><summary class="arch">{e(arch)} <span class="n">({n})</span></summary><ul class="subj">')
+        body.append(f'<section class="archbox"><h2 class="arch">{e(arch)} <span class="n">({n})</span></h2><ul class="subj">')
         for c, name in codes.items():
             k = cnt.get(c, 0)
             label = f'<b>{c}</b> {e(name)} <span class="n">({k})</span>'
             body.append(f'<li><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty">{label}</li>')
-        body.append("</ul></details>")
+        body.append("</ul></section>")
     return page("Subjects", BASE + "subjects/", "Subjects of the papers.", css, "\n".join(body), "")
 
 

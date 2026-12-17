@@ -72,20 +72,17 @@ footer a{color:var(--mu)}
 .tag{font:12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);border:1px solid #cfd8e6;border-radius:3px;padding:3px 5px;cursor:pointer;letter-spacing:0}
 .tag.on{background:var(--ln);color:#fff;border-color:var(--ln)}
 #none{color:var(--mu);font-style:italic;margin:24px 0 0}
-.lead{color:var(--fg2);margin:12px 0 0}
-.archbox{margin:22px 0 0}
-.arch{font-size:20px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--rule);cursor:pointer;list-style:none}
-.arch::-webkit-details-marker{display:none}
-.arch::before{content:"\25B8";display:inline-block;width:1em;color:var(--mu);font-size:.8em}
-.archbox[open]>.arch::before{transform:rotate(90deg)}
-.arch .n{font-weight:400;font-size:16px;color:var(--mu)}
-.archbox .subj{margin-top:8px}
-.subj{list-style:none;padding:0;margin:0}
-.subj li{padding:3px 0}
-.subj b{font-weight:600;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;color:var(--ln)}
+.lead{color:var(--fg2);margin:8px 0 0;font-size:14.5px}
+.archbox{margin:18px 0 0}
+.arch{font-size:15px;font-weight:600;margin:0 0 4px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.arch .n{font-weight:400;font-size:13px;color:var(--mu)}
+.subj{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:1.38}
+.subj li{padding:0}
+@media (min-width:640px){.subj{columns:2;column-gap:28px}.subj li{break-inside:avoid}}
+.subj b{font-weight:600;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9em;color:var(--ln)}
 .subj a{color:var(--fg)}.subj a:hover b{text-decoration:underline}
 .subj .n{color:var(--mu)}
-.subj li.empty{color:#aaa}.subj li.empty b{color:#aaa}
+.subj li.empty{color:#9a9a9a}.subj li.empty b{color:#a8a8a8}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -94,7 +91,7 @@ footer a{color:var(--mu)}
 <main class="wrap">
 <header class="head"><h1>Subjects</h1></header>
 <p class="lead">Each paper has a primary subject and may be cross-listed.</p>
-<details class="archbox" open><summary class="arch">Computer Science <span class="n">(3)</span></summary><ul class="subj">
+<section class="archbox"><h2 class="arch">Computer Science <span class="n">(3)</span></h2><ul class="subj">
 <li class="empty"><b>cs.AI</b> Artificial Intelligence <span class="n">(0)</span></li>
 <li class="empty"><b>cs.AR</b> Hardware Architecture <span class="n">(0)</span></li>
 <li><a href="https://uxixs.github.io/research/?s=cs.CC"><b>cs.CC</b> Computational Complexity <span class="n">(3)</span></a></li>
@@ -135,8 +132,8 @@ footer a{color:var(--mu)}
 <li class="empty"><b>cs.SE</b> Software Engineering <span class="n">(0)</span></li>
 <li class="empty"><b>cs.SI</b> Social and Information Networks <span class="n">(0)</span></li>
 <li class="empty"><b>cs.SY</b> Systems and Control <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox" open><summary class="arch">Mathematics <span class="n">(2)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Mathematics <span class="n">(2)</span></h2><ul class="subj">
 <li class="empty"><b>math.AC</b> Commutative Algebra <span class="n">(0)</span></li>
 <li><a href="https://uxixs.github.io/research/?s=math.AG"><b>math.AG</b> Algebraic Geometry <span class="n">(2)</span></a></li>
 <li class="empty"><b>math.AP</b> Analysis of PDEs <span class="n">(0)</span></li>
@@ -169,8 +166,8 @@ footer a{color:var(--mu)}
 <li class="empty"><b>math.SG</b> Symplectic Geometry <span class="n">(0)</span></li>
 <li class="empty"><b>math.SP</b> Spectral Theory <span class="n">(0)</span></li>
 <li class="empty"><b>math.ST</b> Statistics Theory <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Physics <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Physics <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>astro-ph.CO</b> Cosmology and Nongalactic Astrophysics <span class="n">(0)</span></li>
 <li class="empty"><b>astro-ph.EP</b> Earth and Planetary Astrophysics <span class="n">(0)</span></li>
 <li class="empty"><b>astro-ph.GA</b> Astrophysics of Galaxies <span class="n">(0)</span></li>
@@ -222,8 +219,8 @@ footer a{color:var(--mu)}
 <li class="empty"><b>physics.soc-ph</b> Physics and Society <span class="n">(0)</span></li>
 <li class="empty"><b>physics.space-ph</b> Space Physics <span class="n">(0)</span></li>
 <li class="empty"><b>quant-ph</b> Quantum Physics <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Quantitative Biology <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Quantitative Biology <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>q-bio.BM</b> Biomolecules <span class="n">(0)</span></li>
 <li class="empty"><b>q-bio.CB</b> Cell Behavior <span class="n">(0)</span></li>
 <li class="empty"><b>q-bio.GN</b> Genomics <span class="n">(0)</span></li>
@@ -234,8 +231,8 @@ footer a{color:var(--mu)}
 <li class="empty"><b>q-bio.QM</b> Quantitative Methods <span class="n">(0)</span></li>
 <li class="empty"><b>q-bio.SC</b> Subcellular Processes <span class="n">(0)</span></li>
 <li class="empty"><b>q-bio.TO</b> Tissues and Organs <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Quantitative Finance <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Quantitative Finance <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>q-fin.CP</b> Computational Finance <span class="n">(0)</span></li>
 <li class="empty"><b>q-fin.EC</b> Economics <span class="n">(0)</span></li>
 <li class="empty"><b>q-fin.GN</b> General Finance <span class="n">(0)</span></li>
@@ -245,26 +242,26 @@ footer a{color:var(--mu)}
 <li class="empty"><b>q-fin.RM</b> Risk Management <span class="n">(0)</span></li>
 <li class="empty"><b>q-fin.ST</b> Statistical Finance <span class="n">(0)</span></li>
 <li class="empty"><b>q-fin.TR</b> Trading and Market Microstructure <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Statistics <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Statistics <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>stat.AP</b> Applications <span class="n">(0)</span></li>
 <li class="empty"><b>stat.CO</b> Computation <span class="n">(0)</span></li>
 <li class="empty"><b>stat.ME</b> Methodology <span class="n">(0)</span></li>
 <li class="empty"><b>stat.ML</b> Machine Learning <span class="n">(0)</span></li>
 <li class="empty"><b>stat.OT</b> Other Statistics <span class="n">(0)</span></li>
 <li class="empty"><b>stat.TH</b> Statistics Theory <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Electrical Engineering and Systems Science <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Electrical Engineering and Systems Science <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>eess.AS</b> Audio and Speech Processing <span class="n">(0)</span></li>
 <li class="empty"><b>eess.IV</b> Image and Video Processing <span class="n">(0)</span></li>
 <li class="empty"><b>eess.SP</b> Signal Processing <span class="n">(0)</span></li>
 <li class="empty"><b>eess.SY</b> Systems and Control <span class="n">(0)</span></li>
-</ul></details>
-<details class="archbox"><summary class="arch">Economics <span class="n">(0)</span></summary><ul class="subj">
+</ul></section>
+<section class="archbox"><h2 class="arch">Economics <span class="n">(0)</span></h2><ul class="subj">
 <li class="empty"><b>econ.EM</b> Econometrics <span class="n">(0)</span></li>
 <li class="empty"><b>econ.GN</b> General Economics <span class="n">(0)</span></li>
 <li class="empty"><b>econ.TH</b> Theoretical Economics <span class="n">(0)</span></li>
-</ul></details>
+</ul></section>
 </main>
 <footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
 
