@@ -24,10 +24,18 @@ HEAD_COMMON = f"""<meta charset="utf-8">
   onload="renderMathInElement(document.body,{{delimiters:[{{left:'$',right:'$',display:false}}],throwOnError:false}})"></script>"""
 
 e = html.escape
+MONTHS = ["", "January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
 
 
 def authors_of(p):
     return p.get("authors") or SITE.get("authors") or []
+
+
+def pdf_of(p):
+    if (ROOT / p["id"] / "paper.pdf").exists():
+        return p["id"] + "/paper.pdf"
+    return p["pdf"]
 
 
 def meta(name, content):
@@ -36,7 +44,8 @@ def meta(name, content):
 
 def paper_page(p, css):
     url = BASE + p["id"] + "/"
-    pdf = url + "paper.pdf"
+    local = (ROOT / p["id"] / "paper.pdf").exists()
+    pdf = url + "paper.pdf" if local else p["pdf"]
     auth = authors_of(p)
     tags = [meta("citation_title", p["title"])]
     for a in auth:
@@ -58,32 +67,39 @@ def paper_page(p, css):
     tags.append(meta("citation_abstract_html_url", url))
     tags.append(meta("description", p["abstract"].split("\n\n")[0][:300]))
 
-    author_line = ""
-    if auth:
-        names = ", ".join(e(a["name"]) for a in auth)
-        insts = sorted({a["institution"] for a in auth if a.get("institution")})
-        author_line = f'<p class="authors">{names}</p>'
-        if insts:
-            author_line += f'<p class="inst">{e("; ".join(insts))}</p>'
+    names = ", ".join(e(a["name"]) for a in auth)
+    insts = sorted({a["institution"] for a in auth if a.get("institution")})
+    author_line = f'<p class="authors">{names}</p>' if auth else ""
+    if insts:
+        author_line += f'<p class="inst">{e("; ".join(insts))}</p>'
 
     abstract = "".join(f"<p>{e(par)}</p>" for par in p["abstract"].split("\n\n"))
-    links = [f'<a href="paper.pdf">PDF</a>']
+    btns = [f'<a class="btn primary" href="{e(pdf)}">PDF</a>']
     if p.get("doi"):
-        links.append(f'<a href="https://doi.org/{e(p["doi"])}">DOI: {e(p["doi"])}</a>')
+        btns.append(f'<a class="btn" href="https://doi.org/{e(p["doi"])}">DOI</a>')
     if p.get("code"):
-        links.append(f'<a href="{e(p["code"])}">Lean 4 code</a>')
+        btns.append(f'<a class="btn" href="{e(p["code"])}">Lean 4 code</a>')
+    btns.append('<a class="btn" href="#cite">Cite</a>')
+
+    facts = [("Published", f'{MONTHS[p["month"]]} {p["year"]}'), ("Type", e(p.get("venue") or "Preprint"))]
+    if p.get("doi"):
+        facts.append(("DOI", f'<a href="https://doi.org/{e(p["doi"])}">{e(p["doi"])}</a>'))
+    if p.get("code"):
+        facts.append(("Code", f'<a href="{e(p["code"])}">{e(p["code"].replace("https://", ""))}</a>'))
+    facts.append(("License", "CC BY 4.0"))
+    facts_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     kw = ""
     if p.get("keywords"):
-        kw = '<p class="kw"><b>Keywords:</b> ' + e(", ".join(p["keywords"])) + "</p>"
+        kw = '<div class="kw" style="margin-top:16px">' + "".join(f"<span>{e(k)}</span>" for k in p["keywords"]) + "</div>"
 
     cite_auth = " and ".join(a["name"] for a in auth) if auth else ""
-    bib = "@misc{" + p["id"].replace("-", "") + p["year"].__str__() + ",\n"
+    bib = "@misc{" + (auth[0]["name"].split()[-1].lower() if auth else "") + str(p["year"]) + p["id"].split("-")[0] + ",\n"
     if cite_auth:
-        bib += f"  author = {{{cite_auth}}},\n"
-    bib += f"  title  = {{{p['title']}}},\n  year   = {{{p['year']}}},\n"
+        bib += f"  author    = {{{cite_auth}}},\n"
+    bib += f"  title     = {{{p['title']}}},\n  year      = {{{p['year']}}},\n  publisher = {{Zenodo}},\n"
     if p.get("doi"):
-        bib += f"  doi    = {{{p['doi']}}},\n"
-    bib += f"  url    = {{{url}}}\n}}"
+        bib += f"  doi       = {{{p['doi']}}},\n"
+    bib += f"  url       = {{{url}}}\n}}"
 
     return f"""<!doctype html>
 <html lang="en">
@@ -95,52 +111,63 @@ def paper_page(p, css):
 <style>{css}</style>
 </head>
 <body>
-<main>
-<nav><a href="../">&larr; Papers</a></nav>
+{bar()}
+<main class="wrap">
+<header class="head">
+<p class="eyebrow">{e(p.get("venue") or "Preprint")} &middot; {MONTHS[p["month"]]} {p["year"]}</p>
 <h1>{e(p["title"])}</h1>
 {author_line}
-<p class="date">{p["year"]}-{p["month"]:02d} &middot; {e(p.get("venue") or "Preprint")}</p>
-<p class="links">{" &middot; ".join(links)}</p>
-<h2>Abstract</h2>
-{abstract}
-{kw}
-<h2>Cite</h2>
-<pre>{e(bib)}</pre>
+<div class="actions">{"".join(btns)}</div>
+</header>
+<section class="card abstract"><h2>Abstract</h2>{abstract}{kw}</section>
+<section class="card"><h2>Details</h2><dl class="facts">{facts_html}</dl></section>
+<section class="card" id="cite"><div class="cite-h"><h2>BibTeX</h2><button class="btn copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{{this.textContent='Copied'}})">Copy</button></div><pre id="bib">{e(bib)}</pre></section>
 </main>
+<footer>&copy; {p["year"]} {names}</footer>
 </body>
 </html>
 """
+
+
+def bar():
+    return f'''<div class="bar"><div class="wrap"><a class="home" href="{BASE}">{e(SITE["title"])}</a><nav><a href="{BASE}">Papers</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>'''
 
 
 def index_page(css):
     items = []
     for p in sorted(PAPERS, key=lambda p: (p["year"], p["month"]), reverse=True):
         auth = authors_of(p)
-        by = f'<span class="by">{e(", ".join(a["name"] for a in auth))}</span> ' if auth else ""
+        first = p["abstract"].split("\n\n")[0]
+        meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
+        if p.get("doi"):
+            meta_bits.append("DOI " + e(p["doi"]))
         items.append(
-            f'<li><a class="t" href="{p["id"]}/">{e(p["title"])}</a>'
-            f'<div class="m">{by}{p["year"]}-{p["month"]:02d} &middot; '
-            f'<a href="{p["id"]}/paper.pdf">PDF</a></div></li>'
+            f'<a class="paper-card" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
+            f'<p class="a">{e(", ".join(a["name"] for a in auth))}</p>'
+            f'<p class="x">{e(first)}</p>'
+            f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
         )
-    head = f"<p>{e(SITE['intro'])}</p>" if SITE.get("intro") else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 {HEAD_COMMON}
-<title>{e(SITE["title"])}</title>
+<title>{e(SITE["title"])} &middot; Papers</title>
 <meta name="description" content="{e(SITE.get("intro", ""), quote=True)}">
 <link rel="canonical" href="{BASE}">
 <style>{css}</style>
 </head>
 <body>
-<main>
+{bar()}
+<main class="wrap">
+<header class="hero">
+<p class="eyebrow">Research</p>
 <h1>{e(SITE["title"])}</h1>
-{head}
-<ul class="list">
+<p>{e(SITE.get("intro", ""))}</p>
+</header>
+<p class="sec">Preprints</p>
 {chr(10).join(items)}
-</ul>
-<footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
 </main>
+<footer>{e(SITE["title"])}</footer>
 </body>
 </html>
 """
@@ -153,11 +180,12 @@ def main():
     for p in PAPERS:
         d = ROOT / p["id"]
         d.mkdir(exist_ok=True)
-        if not (d / "paper.pdf").exists():
-            raise SystemExit(f"missing {d / 'paper.pdf'}")
+        if not (d / "paper.pdf").exists() and not p.get("pdf"):
+            raise SystemExit(f"missing {d / 'paper.pdf'} and no pdf URL")
         (d / "index.html").write_text(paper_page(p, css), encoding="utf-8")
         urls.append(BASE + p["id"] + "/")
-        urls.append(BASE + p["id"] + "/paper.pdf")
+        if (d / "paper.pdf").exists():
+            urls.append(BASE + p["id"] + "/paper.pdf")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")

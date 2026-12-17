@@ -8,36 +8,87 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<title>Papers</title>
-<meta name="description" content="Preprints on algebraic complexity theory.">
+<title>Kyuhwan Jeong &middot; Papers</title>
+<meta name="description" content="Preprints on algebraic complexity theory — algebraic branching programs and the permanent.">
 <link rel="canonical" href="https://uxixs.github.io/research/">
-<style>:root{--fg:#1d1d1f;--mu:#6e6e73;--ln:#2a5db0;--bg:#fff;--bd:#e5e5ea}
-@media (prefers-color-scheme:dark){:root{--fg:#e8e8ed;--mu:#98989d;--ln:#7aa7ff;--bg:#161618;--bd:#2c2c2e}}
+<style>:root{
+  --bg:#fbfbfd;--card:#fff;--fg:#1d1d1f;--fg2:#424245;--mu:#86868b;--bd:rgba(0,0,0,.08);
+  --ac:#0066cc;--ac-bg:rgba(0,102,204,.08);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Noto Sans KR",Arial,sans-serif;
+  --serif:"Charter","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#161617;--fg:#f5f5f7;--fg2:#d2d2d7;--mu:#86868b;--bd:rgba(255,255,255,.1);
+  --ac:#2997ff;--ac-bg:rgba(41,151,255,.12);--sh:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif}
-main{max-width:720px;margin:0 auto;padding:48px 22px 80px}
-a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline}
-nav{font:14px/1 system-ui,sans-serif;margin-bottom:28px}
-h1{font-size:1.75rem;line-height:1.3;margin:0 0 14px;font-weight:600}
-h2{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:36px 0 12px}
-.authors{font-size:1.1rem;margin:0}.inst{color:var(--mu);margin:2px 0 0}
-.date,.links,.kw,.m{font:15px/1.5 system-ui,sans-serif;color:var(--mu)}
-.date{margin:14px 0 4px}.links{margin:0}
-pre{font:13px/1.5 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--fg) 5%,transparent);border:1px solid var(--bd);border-radius:8px;padding:14px;overflow-x:auto}
-.list{list-style:none;padding:0;margin:32px 0 0}.list li{padding:18px 0;border-top:1px solid var(--bd)}
-.t{font-size:1.15rem;line-height:1.4;color:var(--fg)}.m{margin-top:6px}
-footer{margin-top:48px;font:14px system-ui,sans-serif;color:var(--mu)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;font-size:14px}
+.bar .home{color:var(--fg);font-weight:600;letter-spacing:-.01em}
+.bar nav a{color:var(--fg2);margin-left:20px}
+
+/* index hero */
+.hero{padding:72px 0 36px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 10px}
+.hero h1{font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700}
+.hero p{color:var(--fg2);font-size:1.15rem;margin:14px 0 0;max-width:38em}
+
+.sec{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:40px 0 14px}
+.paper-card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 22px 20px;
+  margin-bottom:14px;box-shadow:var(--sh);color:inherit;transition:transform .2s,box-shadow .2s}
+.paper-card:hover{text-decoration:none;transform:translateY(-2px)}
+.paper-card .t{font-family:var(--serif);font-size:1.28rem;line-height:1.3;font-weight:600;letter-spacing:-.005em;margin:0}
+.paper-card .a{color:var(--fg2);font-size:15px;margin:8px 0 0}
+.paper-card .x{color:var(--fg2);font-size:15px;line-height:1.55;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin-top:12px}
+
+/* paper page */
+.head{padding:56px 0 8px}
+.head .eyebrow{margin-bottom:14px}
+.head h1{font-family:var(--serif);font-size:clamp(1.75rem,5.4vw,2.5rem);line-height:1.18;letter-spacing:-.015em;margin:0;font-weight:600}
+.authors{font-size:1.12rem;margin:18px 0 0;font-weight:500}
+.inst{color:var(--mu);margin:2px 0 0;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;
+  background:var(--ac-bg);color:var(--ac);border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.primary{background:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:var(--sh);margin-top:18px}
+.card h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
+.abstract p{font-family:var(--serif);font-size:1.06rem;line-height:1.7;margin:0 0 .9em;hyphens:auto}
+@media (min-width:700px){.abstract p{text-align:justify}}
+.abstract p:last-child{margin-bottom:0}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:0;font-size:15px}
+dl.facts dt{color:var(--mu)}dl.facts dd{margin:0;word-break:break-word}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--bd);color:var(--fg2)}
+.cite-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cite-h h2{margin:0}
+.copy{height:30px;padding:0 14px;font-size:13px}
+pre{font:12.5px/1.6 var(--mono);margin:0;white-space:pre;overflow-x:auto;color:var(--fg2)}
+footer{color:var(--mu);font-size:13px;padding:48px 0 60px;text-align:center}
+.katex{font-size:1.02em}
 </style>
 </head>
 <body>
-<main>
-<h1>Papers</h1>
-<p>Preprints on algebraic complexity theory.</p>
-<ul class="list">
-<li><a class="t" href="exact-abp-width-perm4/">The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six</a><div class="m">2026-12 &middot; <a href="exact-abp-width-perm4/paper.pdf">PDF</a></div></li>
-<li><a class="t" href="border-width-permanent/">A Border Lower Bound for the Homogeneous ABP Width of the Permanent</a><div class="m">2026-12 &middot; <a href="border-width-permanent/paper.pdf">PDF</a></div></li>
-</ul>
-<footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
+<div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Kyuhwan Jeong</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
+<main class="wrap">
+<header class="hero">
+<p class="eyebrow">Research</p>
+<h1>Kyuhwan Jeong</h1>
+<p>Preprints on algebraic complexity theory — algebraic branching programs and the permanent.</p>
+</header>
+<p class="sec">Preprints</p>
+<a class="paper-card" href="exact-abp-width-perm4/"><p class="t">The exact homogeneous algebraic branching program width of the 4x4 permanent is six</p><p class="a">Kyuhwan Jeong</p><p class="x">We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\times4$ permanent over $\mathbb{C}$: $w(\mathrm{Perm}_4)=6$. The upper bound is Nisan&#x27;s construction, whose middle layer is indexed by the $\binom{4}{2}=6$ two-element subsets of the columns. For the lower bound we start from an arbitrary width-5 program and normalize its outer layers so that they match the Laplace expansion $\mathrm{Perm}_4=r_1^{\mathsf{T}}T\,r_4$ along the first and fourth rows, where $T$ is a symmetric $4\times4$ matrix of bilinear forms with $\det T=-4F_8$. If the two remaining outer linear forms $\ell_0,\mu_0$ are linearly dependent, then $T$ or its restriction to a hyperplane factors through width 5, and we show that no such factorization exists. If they are independent, we find orthogonal kernel vectors of the two middle factors on the 6-space $\{\ell_0=\mu_0=0\}$; this forces $F_8$ to vanish there, which happens only on sixteen coordinate subspaces, and on each of them a direct analysis rules out this configuration. Every step is formalized in Lean 4 with Mathlib, with no $\texttt{sorry}$ and only the standard axioms.</p><div class="meta"><span>December 2026</span><span>Preprint</span><span>DOI 10.5281/zenodo.25119056</span></div></a>
+<a class="paper-card" href="border-width-permanent/"><p class="t">A border lower bound of n+1 for the homogeneous ABP width of the permanent</p><p class="a">Kyuhwan Jeong</p><p class="x">Let $\underline w(f)$ be the border width of homogeneous algebraic branching programs (ABPs) for a form $f$: the least $w$ such that $f$ is a coefficientwise limit of polynomials $u^TM_1\cdots M_{d-2}v$ whose entries are linear forms and whose inner dimensions are at most $w$. We prove that $\underline w(\mathrm{Perm}_n)\ge n+1$ for every $n\ge4$; the bound $\underline w(\mathrm{Perm}_n)\ge n$ is elementary. In particular $5\le\underline w(\mathrm{Perm}_4)\le6$. For every $n$ below roughly $1.5\times10^7$, this is, to our knowledge, the strongest known lower bound on $\underline w(\mathrm{Perm}_n)$. Since the width of a form is at most its product rank, the theorem also strengthens Ilten and Teitler&#x27;s bound $\mathrm{pr}(\mathrm{Perm}_n)&gt;n$. We also prove that $\mathrm{Perm}_4$ has no exact homogeneous ABP with layer widths $(4,5,4)$ and prove Conjecture 6.14 for $n=4$ and $n=5$.</p><div class="meta"><span>December 2026</span><span>Preprint</span><span>DOI 10.5281/zenodo.25119005</span></div></a>
 </main>
+<footer>Kyuhwan Jeong</footer>
 </body>
 </html>

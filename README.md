@@ -1,6 +1,6 @@
 # research
 
-Static paper pages served at https://uxixs.github.io/research/ — one folder per paper (`<id>/index.html` + `<id>/paper.pdf`) with Google Scholar `citation_*` meta tags.
+Source for https://uxixs.github.io/research/ (published from the `research/` folder of uxixs/uxixs.github.io). Static paper pages — one folder per paper (`<id>/index.html` + `<id>/paper.pdf`) with Google Scholar `citation_*` meta tags.
 
 ## Add or update a paper
 
