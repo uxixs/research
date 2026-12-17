@@ -106,6 +106,8 @@ def paper_page(p, css):
         btns.append(f'<a class="btn" href="{e(p["code"])}">{icon("code")}Lean 4 code</a>')
     btns.append(f'<a class="btn" href="#cite">{icon("cite")}Cite</a>')
 
+    eb_subj = (' <span class="eb-sep">&middot;</span> ' + " ".join(
+        f'<a class="eb-code" href="{BASE}?s={c}" title="{e(SUBJ.get(c, c))}">{c}</a>' for c in p.get("subjects", []))) if p.get("subjects") else ""
     subj_html = "; ".join(f'<a href="{BASE}?s={c}">{e(SUBJ.get(c, c))} ({c})</a>' for c in p.get("subjects", []))
     facts = [("Subjects", subj_html), ("Published", f'{MONTHS[p["month"]]} {p["year"]}'), ("Type", e(p.get("venue") or "Preprint"))]
     if p.get("doi"):
@@ -140,7 +142,7 @@ def paper_page(p, css):
 {bar()}
 <main class="wrap">
 <header class="head">
-<p class="eyebrow">{e(p.get("venue") or "Preprint")} &middot; {MONTHS[p["month"]]} {p["year"]}</p>
+<p class="eyebrow">{e(p.get("venue") or "Preprint")} &middot; {MONTHS[p["month"]]} {p["year"]}{eb_subj}</p>
 <h1>{e(p["title"])}</h1>
 {author_line}
 <div class="actions">{"".join(btns)}</div>
