@@ -32,6 +32,10 @@ def authors_of(p):
     return p.get("authors") or SITE.get("authors") or []
 
 
+def slug(t):
+    return "".join(c.lower() if c.isalnum() else "-" for c in t).strip("-")
+
+
 def pdf_of(p):
     if (ROOT / p["id"] / "paper.pdf").exists():
         return p["id"] + "/paper.pdf"
@@ -134,18 +138,24 @@ def bar():
 
 
 def index_page(css):
-    items = []
+    groups = {}
     for p in sorted(PAPERS, key=lambda p: (p["year"], p["month"]), reverse=True):
-        auth = authors_of(p)
-        first = p["abstract"].split("\n\n")[0]
-        meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
-        if p.get("doi"):
-            meta_bits.append("DOI " + e(p["doi"]))
-        items.append(
-            f'<a class="paper-card" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
-            f'<p class="x">{e(first)}</p>'
-            f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
-        )
+        groups.setdefault(p.get("category") or "Other", []).append(p)
+    items = []
+    if len(groups) > 1:
+        items.append('<p class="toc">' + " | ".join(f'<a href="#{slug(c)}">{e(c)}</a>' for c in groups) + "</p>")
+    for cat, ps in groups.items():
+        items.append(f'<p class="sec" id="{slug(cat)}">{e(cat)}</p>')
+        for p in ps:
+            first = p["abstract"].split("\n\n")[0]
+            meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
+            if p.get("doi"):
+                meta_bits.append("DOI " + e(p["doi"]))
+            items.append(
+                f'<a class="paper-card" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
+                f'<p class="x">{e(first)}</p>'
+                f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
+            )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -162,7 +172,6 @@ def index_page(css):
 <p class="eyebrow">Research</p>
 <p>{e(SITE.get("intro", ""))}</p>
 </header>
-<p class="sec">Preprints</p>
 {chr(10).join(items)}
 </main>
 <footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>

@@ -18,7 +18,8 @@
         "name": "Kyuhwan Jeong"
       }
     ],
-    "pdf": "https://zenodo.org/records/25205647/files/inner-layers-homogeneous-abp-permanent.pdf?download=1"
+    "pdf": "https://zenodo.org/records/25205647/files/inner-layers-homogeneous-abp-permanent.pdf?download=1",
+    "category": "Algebraic complexity theory"
   },
   {
     "id": "exact-abp-width-perm4",
@@ -39,7 +40,8 @@
         "name": "Kyuhwan Jeong"
       }
     ],
-    "pdf": "https://zenodo.org/records/25119056/files/2612.03875v3.pdf?download=1"
+    "pdf": "https://zenodo.org/records/25119056/files/2612.03875v3.pdf?download=1",
+    "category": "Algebraic complexity theory"
   },
   {
     "id": "border-width-permanent",
@@ -61,6 +63,7 @@
         "name": "Kyuhwan Jeong"
       }
     ],
-    "pdf": "https://zenodo.org/records/25119005/files/2612.03219v6.pdf?download=1"
+    "pdf": "https://zenodo.org/records/25119005/files/2612.03219v6.pdf?download=1",
+    "category": "Algebraic complexity theory"
   }
 ]
