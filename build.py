@@ -244,10 +244,10 @@ def subjects_page(css):
             tip = e(f"{c} {name} ({k})", quote=True)
             body.append(f'<li title="{tip}"><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty" title="{tip}">{label}</li>')
         body.append("</ul></section>")
-    return page("Subjects", BASE + "subjects/", "Subjects of the papers.", css, "\n".join(body), "")
+    return page("Subjects", BASE + "subjects/", "Subjects of the papers.", css, "\n".join(body), "", "wide")
 
 
-def page(title, url, desc, css, body, js):
+def page(title, url, desc, css, body, js, cls=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -257,7 +257,7 @@ def page(title, url, desc, css, body, js):
 <link rel="canonical" href="{url}">
 <style>{css}</style>
 </head>
-<body>
+<body class="{cls}">
 {bar()}
 <main class="wrap">
 {body}

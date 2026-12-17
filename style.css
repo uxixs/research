@@ -68,3 +68,4 @@ footer a{color:var(--mu)}
 .subj .n{color:var(--mu)}
 .subj li.empty{color:#9a9a9a}.subj li.empty b{color:#a8a8a8}
 [hidden]{display:none!important}
+@media (min-width:900px){.wide main.wrap,.wide .bar .wrap{max-width:920px}.wide footer{max-width:920px}}
