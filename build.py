@@ -160,7 +160,6 @@ def index_page(css):
 <main class="wrap">
 <header class="hero">
 <p class="eyebrow">Research</p>
-<h1>{e(SITE["title"])}</h1>
 <p>{e(SITE.get("intro", ""))}</p>
 </header>
 <p class="sec">Preprints</p>

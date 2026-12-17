@@ -5,7 +5,7 @@ a{color:#00e}a:visited{color:#551a8b}
 .bar .wrap{display:flex;justify-content:space-between}
 .bar .home{color:#000;font-weight:bold;text-decoration:none}
 .bar nav a{margin-left:14px}
-.hero{padding:18px 0 4px}
+.hero{padding:14px 0 0}
 .eyebrow{display:none}
 .hero h1{font-size:28px;margin:0 0 6px}
 .hero p{margin:0}
