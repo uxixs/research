@@ -1,0 +1,22 @@
+{
+  "Computer Science": {
+    "cs.CC": "Computational Complexity",
+    "cs.DS": "Data Structures and Algorithms",
+    "cs.LO": "Logic in Computer Science",
+    "cs.SC": "Symbolic Computation",
+    "cs.LG": "Machine Learning",
+    "cs.AI": "Artificial Intelligence"
+  },
+  "Mathematics": {
+    "math.AC": "Commutative Algebra",
+    "math.AG": "Algebraic Geometry",
+    "math.CO": "Combinatorics",
+    "math.RT": "Representation Theory",
+    "math.NT": "Number Theory",
+    "math.LO": "Logic"
+  },
+  "Economics": {
+    "econ.TH": "Theoretical Economics",
+    "econ.GN": "General Economics"
+  }
+}

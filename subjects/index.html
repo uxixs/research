@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<title>Subjects</title>
+<meta name="description" content="Subjects of the papers, following the arXiv taxonomy.">
+<link rel="canonical" href="https://uxixs.github.io/research/subjects/">
+<style>:root{--fg:#1f1f1f;--fg2:#4a4a4a;--mu:#7a7a7a;--rule:#d9d6cf;--ln:#1d4e89;--bg:#fcfcfa}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Source Serif 4","Source Serif Pro",Charter,Georgia,serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern","liga","onum"}
+a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+.bar{padding:22px 0 0}
+.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.bar .home{color:var(--fg);font-weight:600;letter-spacing:.01em}
+.bar nav a{margin-left:18px;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:var(--fg2)}
+.hero{padding:26px 0 0}
+.eyebrow{display:none}
+.hero p{margin:0;color:var(--fg2);font-style:italic}
+.toc{font-size:15px;margin:10px 0 0;color:var(--mu)}
+.sec{font-variant:small-caps;letter-spacing:.08em;font-size:17px;color:var(--fg2);margin:38px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.paper-card{display:block;color:inherit;padding:16px 0 18px;border-bottom:1px solid #ecebe6}
+.paper-card:hover{text-decoration:none}
+.paper-card .t{display:block;font-size:19px;line-height:1.35;font-weight:600;margin:0;color:var(--fg)}
+.paper-card .t:hover{color:var(--ln);text-decoration:none}
+.paper-card .x{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--fg2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13.5px;color:var(--mu);margin-top:7px;letter-spacing:.01em}
+.meta span+span::before{content:"·";margin:0 7px}
+.head{padding:34px 0 0}
+.head .eyebrow{display:block;font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:var(--mu);margin:0 0 10px}
+.head h1{font-size:28px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.005em}
+.inst{margin:0;color:var(--mu)}
+.actions{margin:16px 0 0;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:6px 20px}
+.btn{display:inline-flex;align-items:center;gap:.32em;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ln);white-space:nowrap}
+.ic{width:.95em;height:.95em;flex:none;position:relative;top:-.06em}
+.copy::before{content:"[";color:var(--mu)}.copy::after{content:"]";color:var(--mu)}
+.card{margin-top:34px}
+.card h2{font-variant:small-caps;letter-spacing:.08em;font-size:17px;font-weight:600;color:var(--fg2);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.abstract p{margin:0 0 .9em;hyphens:auto;-webkit-hyphens:auto}
+@media (min-width:640px){.abstract p{text-align:justify}}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;margin:0;font-size:16px}
+dl.facts dt{color:var(--mu)}dl.facts dd{margin:0;word-break:break-word}
+.kw{margin-top:10px;font-size:15px;color:var(--fg2)}.kw::before{content:"Keywords. ";font-style:italic;color:var(--mu)}
+.kw span+span::before{content:", "}
+.cite-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.cite-h h2{border:0;margin:0;padding:0 0 6px}
+.copy{font-size:14px}
+pre{font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#f4f3ef;border:1px solid #e6e4dd;border-radius:3px;padding:12px 14px;margin:0;overflow-x:auto;color:#333}
+footer{max-width:680px;margin:48px auto 0;padding:14px 22px 56px;font-size:14px;color:var(--mu)}
+footer a{color:var(--mu)}
+.katex{font-size:1.04em}
+.tools{margin:20px 0 0}
+#q{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--fg);outline:none;-webkit-appearance:none}
+#q:focus,#s:focus{border-color:#a9a397}
+.filters{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:15px}
+.filters label{font-variant:small-caps;letter-spacing:.06em;color:var(--mu)}
+#s{flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 28px 6px 10px;border:1px solid var(--rule);border-radius:3px;color:var(--fg);max-width:100%;
+  -webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/10px}
+.count{font-size:13.5px;color:var(--mu);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.list .paper-card{border-bottom:1px solid #ecebe6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);border:1px solid #cfd8e6;border-radius:3px;padding:3px 5px;cursor:pointer;letter-spacing:0}
+.tag.on{background:var(--ln);color:#fff;border-color:var(--ln)}
+#none{color:var(--mu);font-style:italic;margin:24px 0 0}
+.lead{color:var(--fg2);margin:12px 0 0}
+.arch{font-size:20px;font-weight:600;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.subj{list-style:none;padding:0;margin:0}
+.subj li{padding:3px 0}
+.subj b{font-weight:600;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;color:var(--ln)}
+.subj a{color:var(--fg)}.subj a:hover b{text-decoration:underline}
+.subj .n{color:var(--mu)}
+.subj li.empty{color:#aaa}.subj li.empty b{color:#aaa}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Papers</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/research/subjects/">Subjects</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
+<main class="wrap">
+<header class="head"><h1>Subjects</h1></header>
+<p class="lead">Subjects follow the arXiv taxonomy. Each paper has a primary subject and may be cross-listed.</p>
+<h2 class="arch">Computer Science</h2><ul class="subj">
+<li><a href="https://uxixs.github.io/research/?s=cs.CC"><b>cs.CC</b> Computational Complexity <span class="n">(3)</span></a></li>
+<li class="empty"><b>cs.DS</b> Data Structures and Algorithms <span class="n">(0)</span></li>
+<li><a href="https://uxixs.github.io/research/?s=cs.LO"><b>cs.LO</b> Logic in Computer Science <span class="n">(1)</span></a></li>
+<li class="empty"><b>cs.SC</b> Symbolic Computation <span class="n">(0)</span></li>
+<li class="empty"><b>cs.LG</b> Machine Learning <span class="n">(0)</span></li>
+<li class="empty"><b>cs.AI</b> Artificial Intelligence <span class="n">(0)</span></li>
+</ul>
+<h2 class="arch">Mathematics</h2><ul class="subj">
+<li class="empty"><b>math.AC</b> Commutative Algebra <span class="n">(0)</span></li>
+<li><a href="https://uxixs.github.io/research/?s=math.AG"><b>math.AG</b> Algebraic Geometry <span class="n">(2)</span></a></li>
+<li class="empty"><b>math.CO</b> Combinatorics <span class="n">(0)</span></li>
+<li class="empty"><b>math.RT</b> Representation Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.NT</b> Number Theory <span class="n">(0)</span></li>
+<li class="empty"><b>math.LO</b> Logic <span class="n">(0)</span></li>
+</ul>
+<h2 class="arch">Economics</h2><ul class="subj">
+<li class="empty"><b>econ.TH</b> Theoretical Economics <span class="n">(0)</span></li>
+<li class="empty"><b>econ.GN</b> General Economics <span class="n">(0)</span></li>
+</ul>
+</main>
+<footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
+
+</body>
+</html>

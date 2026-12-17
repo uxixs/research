@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 BASE = "https://uxixs.github.io/research/"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 PAPERS = json.loads((ROOT / "papers.json").read_text(encoding="utf-8"))
+TAXONOMY = json.loads((ROOT / "subjects.json").read_text(encoding="utf-8"))
+SUBJ = {code: name for arch in TAXONOMY.values() for code, name in arch.items()}
 
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
 HEAD_COMMON = f"""<meta charset="utf-8">
@@ -96,12 +98,13 @@ def paper_page(p, css):
     abstract = "".join(f"<p>{e(par)}</p>" for par in p["abstract"].split("\n\n"))
     btns = [f'<a class="btn" href="{e(pdf)}">{icon("pdf")}PDF</a>']
     if p.get("doi"):
-        btns.append(f'<a class="btn" href="https://doi.org/{e(p["doi"])}">{icon("doi")}DOI</a>')
+        btns.append(f'<button type="button" class="btn doi-copy" data-doi="{e(p["doi"])}" title="Copy DOI: {e(p["doi"])}">{icon("doi")}<span>DOI</span></button>')
     if p.get("code"):
         btns.append(f'<a class="btn" href="{e(p["code"])}">{icon("code")}Lean 4 code</a>')
     btns.append(f'<a class="btn" href="#cite">{icon("cite")}Cite</a>')
 
-    facts = [("Published", f'{MONTHS[p["month"]]} {p["year"]}'), ("Type", e(p.get("venue") or "Preprint"))]
+    subj_html = "; ".join(f'<a href="{BASE}?s={c}">{e(SUBJ.get(c, c))} ({c})</a>' for c in p.get("subjects", []))
+    facts = [("Subjects", subj_html), ("Published", f'{MONTHS[p["month"]]} {p["year"]}'), ("Type", e(p.get("venue") or "Preprint"))]
     if p.get("doi"):
         facts.append(("DOI", f'<a href="https://doi.org/{e(p["doi"])}">{e(p["doi"])}</a>'))
     if p.get("code"):
@@ -144,86 +147,121 @@ def paper_page(p, css):
 <section class="card" id="cite"><div class="cite-h"><h2>BibTeX</h2><button class="btn copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{{this.textContent='Copied'}})">Copy</button></div><pre id="bib">{e(bib)}</pre></section>
 </main>
 <footer><a href="{BASE}">All papers</a></footer>
+<script>
+document.querySelectorAll('.doi-copy').forEach(function(b){{
+  b.addEventListener('click',function(){{
+    var l=b.querySelector('span'),d=b.dataset.doi;
+    function done(){{l.textContent='Copied';setTimeout(function(){{l.textContent='DOI'}},1500)}}
+    if(navigator.clipboard)navigator.clipboard.writeText(d).then(done,function(){{prompt('DOI',d)}});else prompt('DOI',d);
+  }});
+}});
+</script>
 </body>
 </html>
 """
 
 
 def bar():
-    return f'''<div class="bar"><div class="wrap"><a class="home" href="{BASE}">{e(SITE["title"])}</a><nav><a href="{BASE}">Papers</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>'''
+    return f'''<div class="bar"><div class="wrap"><a class="home" href="{BASE}">{e(SITE["title"])}</a><nav><a href="{BASE}">Papers</a><a href="{BASE}subjects/">Subjects</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>'''
+
+
+def counts():
+    c = {}
+    for p in PAPERS:
+        for code in p.get("subjects", []):
+            c[code] = c.get(code, 0) + 1
+    return c
 
 
 def index_page(css):
-    groups = {}
-    for p in sorted(PAPERS, key=lambda p: (p["year"], p["month"]), reverse=True):
-        groups.setdefault(p.get("category") or "Other", []).append(p)
-    items = []
-    cats = "".join(f'<button type="button" data-cat="{slug(c)}">{e(c)} <span class="n">{len(ps)}</span></button>' for c, ps in groups.items())
-    items.append(
+    cnt = counts()
+    opts = [f'<option value="">All subjects ({len(PAPERS)})</option>']
+    for arch, codes in TAXONOMY.items():
+        used = [(c, n) for c, n in codes.items() if cnt.get(c)]
+        if used:
+            opts.append(f'<optgroup label="{e(arch)}">' + "".join(
+                f'<option value="{c}">{c} &mdash; {e(n)} ({cnt[c]})</option>' for c, n in used) + "</optgroup>")
+    items = [
         '<div class="tools"><input id="q" type="search" placeholder="Search titles and abstracts" aria-label="Search papers" autocomplete="off">'
-        f'<div class="cats" role="group" aria-label="Category"><button type="button" data-cat="" aria-pressed="true">All <span class="n">{len(PAPERS)}</span></button>{cats}</div></div>'
-        '<p id="none" hidden>No matching papers.</p>'
-    )
-    for cat, ps in groups.items():
-        items.append(f'<section class="group" data-cat="{slug(cat)}"><p class="sec" id="{slug(cat)}">{e(cat)}</p>')
-        for p in ps:
-            first = p["abstract"].split("\n\n")[0]
-            meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
-            if p.get("doi"):
-                meta_bits.append("DOI " + e(p["doi"]))
-            hay = e((p["title"] + " " + p["abstract"] + " " + " ".join(p.get("keywords", []))).lower(), quote=True)
-            items.append(
-                f'<a class="paper-card" data-text="{hay}" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
-                f'<p class="x">{e(first)}</p>'
-                f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
-            )
-        items.append("</section>")
+        f'<div class="filters"><label for="s">Subject</label><select id="s">{"".join(opts)}</select></div></div>',
+        f'<p class="count" id="count">{len(PAPERS)} papers</p>',
+        '<p id="none" hidden>No matching papers.</p>',
+        '<div class="list">',
+    ]
+    for p in sorted(PAPERS, key=lambda p: (p["year"], p["month"]), reverse=True):
+        first = p["abstract"].split("\n\n")[0]
+        hay = e((p["title"] + " " + p["abstract"] + " " + " ".join(p.get("keywords", []))).lower(), quote=True)
+        codes = p.get("subjects", [])
+        tags = "".join(f'<span class="tag" data-s="{c}" title="{e(SUBJ.get(c, c))}">{c}</span>' for c in codes)
+        meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
+        if p.get("doi"):
+            meta_bits.append("DOI " + e(p["doi"]))
+        items.append(
+            f'<article class="paper-card" data-text="{hay}" data-s="{" ".join(codes)}">'
+            f'<a class="t" href="{p["id"]}/">{e(p["title"])}</a>'
+            f'<p class="x">{e(first)}</p>'
+            f'<div class="tags">{tags}</div>'
+            f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></article>'
+        )
+    items.append("</div>")
+    js = """<script>
+(function(){
+  var q=document.getElementById('q'),s=document.getElementById('s'),cards=[].slice.call(document.querySelectorAll('.paper-card')),
+      none=document.getElementById('none'),count=document.getElementById('count');
+  function apply(push){
+    var terms=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),sub=s.value,n=0;
+    cards.forEach(function(c){
+      var ok=(!sub||(' '+c.dataset.s+' ').indexOf(' '+sub+' ')>=0)&&terms.every(function(t){return c.dataset.text.indexOf(t)>=0});
+      c.hidden=!ok;if(ok)n++;
+    });
+    none.hidden=n>0;count.textContent=n+(n===1?' paper':' papers');
+    document.querySelectorAll('.tag').forEach(function(t){t.classList.toggle('on',t.dataset.s===sub)});
+    var u=new URL(location);['q','s'].forEach(function(k){u.searchParams.delete(k)});
+    if(q.value)u.searchParams.set('q',q.value);if(sub)u.searchParams.set('s',sub);history.replaceState(null,'',u);
+  }
+  q.addEventListener('input',apply);s.addEventListener('change',apply);
+  document.querySelectorAll('.tag').forEach(function(t){t.addEventListener('click',function(){s.value=(s.value===t.dataset.s?'':t.dataset.s);apply()})});
+  var p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
+  if(p.get('s')&&[].some.call(s.options,function(o){return o.value===p.get('s')}))s.value=p.get('s');
+  apply();
+})();
+</script>"""
+    return page(SITE["title"], BASE, SITE.get("intro", ""), css,
+                f'<header class="hero"><p>{e(SITE.get("intro", ""))}</p></header>\n' + "\n".join(items), js)
+
+
+def subjects_page(css):
+    cnt = counts()
+    body = ['<header class="head"><h1>Subjects</h1></header>',
+            '<p class="lead">Subjects follow the arXiv taxonomy. Each paper has a primary subject and may be cross-listed.</p>']
+    for arch, codes in TAXONOMY.items():
+        n = sum(cnt.get(c, 0) for c in codes)
+        body.append(f'<h2 class="arch">{e(arch)}</h2><ul class="subj">')
+        for c, name in codes.items():
+            k = cnt.get(c, 0)
+            label = f'<b>{c}</b> {e(name)} <span class="n">({k})</span>'
+            body.append(f'<li><a href="{BASE}?s={c}">{label}</a></li>' if k else f'<li class="empty">{label}</li>')
+        body.append("</ul>")
+    return page("Subjects", BASE + "subjects/", "Subjects of the papers, following the arXiv taxonomy.", css, "\n".join(body), "")
+
+
+def page(title, url, desc, css, body, js):
     return f"""<!doctype html>
 <html lang="en">
 <head>
 {HEAD_COMMON}
-<title>{e(SITE["title"])}</title>
-<meta name="description" content="{e(SITE.get("intro", ""), quote=True)}">
-<link rel="canonical" href="{BASE}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc, quote=True)}">
+<link rel="canonical" href="{url}">
 <style>{css}</style>
 </head>
 <body>
 {bar()}
 <main class="wrap">
-<header class="hero">
-<p class="eyebrow">Research</p>
-<p>{e(SITE.get("intro", ""))}</p>
-</header>
-{chr(10).join(items)}
+{body}
 </main>
 <footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
-<script>
-(function(){{
-  var q=document.getElementById('q'),btns=[].slice.call(document.querySelectorAll('.cats button')),
-      groups=[].slice.call(document.querySelectorAll('.group')),none=document.getElementById('none'),cat='';
-  function apply(){{
-    var terms=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),shown=0;
-    groups.forEach(function(g){{
-      var vis=0,okCat=!cat||g.dataset.cat===cat;
-      [].forEach.call(g.querySelectorAll('.paper-card'),function(c){{
-        var ok=okCat&&terms.every(function(t){{return c.dataset.text.indexOf(t)>=0}});
-        c.hidden=!ok; if(ok)vis++;
-      }});
-      g.hidden=!vis; shown+=vis;
-    }});
-    none.hidden=shown>0;
-    btns.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false')}});
-    var u=new URL(location);u.searchParams.delete('q');if(q.value)u.searchParams.set('q',q.value);u.hash=cat?'#'+cat:'';
-    history.replaceState(null,'',u);
-  }}
-  btns.forEach(function(b){{b.addEventListener('click',function(){{cat=b.dataset.cat;apply()}})}});
-  q.addEventListener('input',apply);
-  var p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
-  if(location.hash){{var h=location.hash.slice(1);if(btns.some(function(b){{return b.dataset.cat===h}}))cat=h;}}
-  apply();
-}})();
-</script>
-
+{js}
 </body>
 </html>
 """
@@ -232,7 +270,9 @@ def index_page(css):
 def main():
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     (ROOT / "index.html").write_text(index_page(css), encoding="utf-8")
-    urls = [BASE]
+    (ROOT / "subjects").mkdir(exist_ok=True)
+    (ROOT / "subjects" / "index.html").write_text(subjects_page(css), encoding="utf-8")
+    urls = [BASE, BASE + "subjects/"]
     for p in PAPERS:
         d = ROOT / p["id"]
         d.mkdir(exist_ok=True)

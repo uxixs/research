@@ -42,10 +42,10 @@ a{color:var(--ln);text-decoration:none}a:hover{text-decoration:underline;text-un
 .sec{font-variant:small-caps;letter-spacing:.08em;font-size:17px;color:var(--fg2);margin:38px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .paper-card{display:block;color:inherit;padding:16px 0 18px;border-bottom:1px solid #ecebe6}
 .paper-card:hover{text-decoration:none}
-.paper-card .t{font-size:19px;line-height:1.35;font-weight:600;margin:0;color:var(--fg)}
-.paper-card:hover .t{color:var(--ln)}
+.paper-card .t{display:block;font-size:19px;line-height:1.35;font-weight:600;margin:0;color:var(--fg)}
+.paper-card .t:hover{color:var(--ln);text-decoration:none}
 .paper-card .x{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--fg2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{font-size:13.5px;color:var(--mu);margin-top:8px;letter-spacing:.01em}
+.meta{font-size:13.5px;color:var(--mu);margin-top:7px;letter-spacing:.01em}
 .meta span+span::before{content:"·";margin:0 7px}
 .head{padding:34px 0 0}
 .head .eyebrow{display:block;font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:var(--mu);margin:0 0 10px}
@@ -73,26 +73,39 @@ footer a{color:var(--mu)}
 .katex{font-size:1.04em}
 .tools{margin:20px 0 0}
 #q{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--fg);outline:none;-webkit-appearance:none}
-#q:focus{border-color:#a9a397}
-.cats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0}
-.cats button{font:inherit;font-size:15px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--fg2);border-bottom:1px solid transparent}
-.cats button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
-.cats .n{color:var(--mu);font-size:13px}
-#none{color:var(--mu);font-style:italic;margin:30px 0 0}
+#q:focus,#s:focus{border-color:#a9a397}
+.filters{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:15px}
+.filters label{font-variant:small-caps;letter-spacing:.06em;color:var(--mu)}
+#s{flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 28px 6px 10px;border:1px solid var(--rule);border-radius:3px;color:var(--fg);max-width:100%;
+  -webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/10px}
+.count{font-size:13.5px;color:var(--mu);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.list .paper-card{border-bottom:1px solid #ecebe6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);border:1px solid #cfd8e6;border-radius:3px;padding:3px 5px;cursor:pointer;letter-spacing:0}
+.tag.on{background:var(--ln);color:#fff;border-color:var(--ln)}
+#none{color:var(--mu);font-style:italic;margin:24px 0 0}
+.lead{color:var(--fg2);margin:12px 0 0}
+.arch{font-size:20px;font-weight:600;margin:30px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.subj{list-style:none;padding:0;margin:0}
+.subj li{padding:3px 0}
+.subj b{font-weight:600;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;color:var(--ln)}
+.subj a{color:var(--fg)}.subj a:hover b{text-decoration:underline}
+.subj .n{color:var(--mu)}
+.subj li.empty{color:#aaa}.subj li.empty b{color:#aaa}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Papers</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
+<div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Papers</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/research/subjects/">Subjects</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
 <main class="wrap">
 <header class="head">
 <p class="eyebrow">Preprint &middot; December 2026</p>
 <h1>A border lower bound of n+1 for the homogeneous ABP width of the permanent</h1>
 
-<div class="actions"><a class="btn" href="https://zenodo.org/records/25119005/files/2612.03219v6.pdf?download=1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>PDF</a><a class="btn" href="https://doi.org/10.5281/zenodo.25119005"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>DOI</a><a class="btn" href="#cite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11H6.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 6.5 6h2A1.5 1.5 0 0 1 10 7.5V12c0 3-1.5 5-4.5 6"/><path d="M19 11h-3.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 15.5 6h2A1.5 1.5 0 0 1 19 7.5V12c0 3-1.5 5-4.5 6"/></svg>Cite</a></div>
+<div class="actions"><a class="btn" href="https://zenodo.org/records/25119005/files/2612.03219v6.pdf?download=1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>PDF</a><button type="button" class="btn doi-copy" data-doi="10.5281/zenodo.25119005" title="Copy DOI: 10.5281/zenodo.25119005"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>DOI</span></button><a class="btn" href="#cite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11H6.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 6.5 6h2A1.5 1.5 0 0 1 10 7.5V12c0 3-1.5 5-4.5 6"/><path d="M19 11h-3.5a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 15.5 6h2A1.5 1.5 0 0 1 19 7.5V12c0 3-1.5 5-4.5 6"/></svg>Cite</a></div>
 </header>
 <section class="card abstract"><h2>Abstract</h2><p>Let $\underline w(f)$ be the border width of homogeneous algebraic branching programs (ABPs) for a form $f$: the least $w$ such that $f$ is a coefficientwise limit of polynomials $u^TM_1\cdots M_{d-2}v$ whose entries are linear forms and whose inner dimensions are at most $w$. We prove that $\underline w(\mathrm{Perm}_n)\ge n+1$ for every $n\ge4$; the bound $\underline w(\mathrm{Perm}_n)\ge n$ is elementary. In particular $5\le\underline w(\mathrm{Perm}_4)\le6$. For every $n$ below roughly $1.5\times10^7$, this is, to our knowledge, the strongest known lower bound on $\underline w(\mathrm{Perm}_n)$. Since the width of a form is at most its product rank, the theorem also strengthens Ilten and Teitler&#x27;s bound $\mathrm{pr}(\mathrm{Perm}_n)&gt;n$. We also prove that $\mathrm{Perm}_4$ has no exact homogeneous ABP with layer widths $(4,5,4)$ and prove Conjecture 6.14 for $n=4$ and $n=5$.</p><div class="kw" ><span>algebraic branching programs</span><span>border complexity</span><span>permanent</span><span>geometric complexity theory</span></div></section>
-<section class="card"><h2>Details</h2><dl class="facts"><dt>Published</dt><dd>December 2026</dd><dt>Type</dt><dd>Preprint</dd><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25119005">10.5281/zenodo.25119005</a></dd><dt>License</dt><dd>CC BY 4.0</dd></dl></section>
+<section class="card"><h2>Details</h2><dl class="facts"><dt>Subjects</dt><dd><a href="https://uxixs.github.io/research/?s=cs.CC">Computational Complexity (cs.CC)</a>; <a href="https://uxixs.github.io/research/?s=math.AG">Algebraic Geometry (math.AG)</a></dd><dt>Published</dt><dd>December 2026</dd><dt>Type</dt><dd>Preprint</dd><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25119005">10.5281/zenodo.25119005</a></dd><dt>License</dt><dd>CC BY 4.0</dd></dl></section>
 <section class="card" id="cite"><div class="cite-h"><h2>BibTeX</h2><button class="btn copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied'})">Copy</button></div><pre id="bib">@misc{jeong2026border,
   author    = {Kyuhwan Jeong},
   title     = {A border lower bound of n+1 for the homogeneous ABP width of the permanent},
@@ -103,5 +116,14 @@ footer a{color:var(--mu)}
 }</pre></section>
 </main>
 <footer><a href="https://uxixs.github.io/research/">All papers</a></footer>
+<script>
+document.querySelectorAll('.doi-copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var l=b.querySelector('span'),d=b.dataset.doi;
+    function done(){l.textContent='Copied';setTimeout(function(){l.textContent='DOI'},1500)}
+    if(navigator.clipboard)navigator.clipboard.writeText(d).then(done,function(){prompt('DOI',d)});else prompt('DOI',d);
+  });
+});
+</script>
 </body>
 </html>

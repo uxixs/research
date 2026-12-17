@@ -19,7 +19,10 @@
       }
     ],
     "pdf": "https://zenodo.org/records/25205647/files/inner-layers-homogeneous-abp-permanent.pdf?download=1",
-    "category": "Algebraic complexity theory"
+    "subjects": [
+      "cs.CC",
+      "math.AG"
+    ]
   },
   {
     "id": "exact-abp-width-perm4",
@@ -41,7 +44,10 @@
       }
     ],
     "pdf": "https://zenodo.org/records/25119056/files/2612.03875v3.pdf?download=1",
-    "category": "Algebraic complexity theory"
+    "subjects": [
+      "cs.CC",
+      "cs.LO"
+    ]
   },
   {
     "id": "border-width-permanent",
@@ -64,6 +70,9 @@
       }
     ],
     "pdf": "https://zenodo.org/records/25119005/files/2612.03219v6.pdf?download=1",
-    "category": "Algebraic complexity theory"
+    "subjects": [
+      "cs.CC",
+      "math.AG"
+    ]
   }
 ]
