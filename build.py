@@ -69,7 +69,7 @@ def paper_page(p, css):
 
     names = ", ".join(e(a["name"]) for a in auth)
     insts = sorted({a["institution"] for a in auth if a.get("institution")})
-    author_line = f'<p class="authors">{names}</p>' if auth else ""
+    author_line = ""
     if insts:
         author_line += f'<p class="inst">{e("; ".join(insts))}</p>'
 
@@ -123,7 +123,7 @@ def paper_page(p, css):
 <section class="card"><h2>Details</h2><dl class="facts">{facts_html}</dl></section>
 <section class="card" id="cite"><div class="cite-h"><h2>BibTeX</h2><button class="btn copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{{this.textContent='Copied'}})">Copy</button></div><pre id="bib">{e(bib)}</pre></section>
 </main>
-<footer>&copy; {p["year"]} {names}</footer>
+<footer><a href="{BASE}">All papers</a></footer>
 </body>
 </html>
 """
@@ -143,7 +143,6 @@ def index_page(css):
             meta_bits.append("DOI " + e(p["doi"]))
         items.append(
             f'<a class="paper-card" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
-            f'<p class="a">{e(", ".join(a["name"] for a in auth))}</p>'
             f'<p class="x">{e(first)}</p>'
             f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
         )
@@ -151,7 +150,7 @@ def index_page(css):
 <html lang="en">
 <head>
 {HEAD_COMMON}
-<title>{e(SITE["title"])} &middot; Papers</title>
+<title>{e(SITE["title"])}</title>
 <meta name="description" content="{e(SITE.get("intro", ""), quote=True)}">
 <link rel="canonical" href="{BASE}">
 <style>{css}</style>
@@ -167,7 +166,7 @@ def index_page(css):
 <p class="sec">Preprints</p>
 {chr(10).join(items)}
 </main>
-<footer>{e(SITE["title"])}</footer>
+<footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
 </body>
 </html>
 """
