@@ -41,3 +41,12 @@ pre{font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#
 footer{max-width:680px;margin:48px auto 0;padding:14px 22px 56px;font-size:14px;color:var(--mu)}
 footer a{color:var(--mu)}
 .katex{font-size:1.04em}
+.tools{margin:20px 0 0}
+#q{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--fg);outline:none;-webkit-appearance:none}
+#q:focus{border-color:#a9a397}
+.cats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0}
+.cats button{font:inherit;font-size:15px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--fg2);border-bottom:1px solid transparent}
+.cats button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.cats .n{color:var(--mu);font-size:13px}
+#none{color:var(--mu);font-style:italic;margin:30px 0 0}
+[hidden]{display:none!important}

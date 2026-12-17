@@ -145,20 +145,26 @@ def index_page(css):
     for p in sorted(PAPERS, key=lambda p: (p["year"], p["month"]), reverse=True):
         groups.setdefault(p.get("category") or "Other", []).append(p)
     items = []
-    if len(groups) > 1:
-        items.append('<p class="toc">' + " | ".join(f'<a href="#{slug(c)}">{e(c)}</a>' for c in groups) + "</p>")
+    cats = "".join(f'<button type="button" data-cat="{slug(c)}">{e(c)} <span class="n">{len(ps)}</span></button>' for c, ps in groups.items())
+    items.append(
+        '<div class="tools"><input id="q" type="search" placeholder="Search titles and abstracts" aria-label="Search papers" autocomplete="off">'
+        f'<div class="cats" role="group" aria-label="Category"><button type="button" data-cat="" aria-pressed="true">All <span class="n">{len(PAPERS)}</span></button>{cats}</div></div>'
+        '<p id="none" hidden>No matching papers.</p>'
+    )
     for cat, ps in groups.items():
-        items.append(f'<p class="sec" id="{slug(cat)}">{e(cat)}</p>')
+        items.append(f'<section class="group" data-cat="{slug(cat)}"><p class="sec" id="{slug(cat)}">{e(cat)}</p>')
         for p in ps:
             first = p["abstract"].split("\n\n")[0]
             meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
             if p.get("doi"):
                 meta_bits.append("DOI " + e(p["doi"]))
+            hay = e((p["title"] + " " + p["abstract"] + " " + " ".join(p.get("keywords", []))).lower(), quote=True)
             items.append(
-                f'<a class="paper-card" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
+                f'<a class="paper-card" data-text="{hay}" href="{p["id"]}/"><p class="t">{e(p["title"])}</p>'
                 f'<p class="x">{e(first)}</p>'
                 f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></a>'
             )
+        items.append("</section>")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -178,6 +184,33 @@ def index_page(css):
 {chr(10).join(items)}
 </main>
 <footer><a href="https://uxixs.github.io/">uxixs.github.io</a></footer>
+<script>
+(function(){{
+  var q=document.getElementById('q'),btns=[].slice.call(document.querySelectorAll('.cats button')),
+      groups=[].slice.call(document.querySelectorAll('.group')),none=document.getElementById('none'),cat='';
+  function apply(){{
+    var terms=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),shown=0;
+    groups.forEach(function(g){{
+      var vis=0,okCat=!cat||g.dataset.cat===cat;
+      [].forEach.call(g.querySelectorAll('.paper-card'),function(c){{
+        var ok=okCat&&terms.every(function(t){{return c.dataset.text.indexOf(t)>=0}});
+        c.hidden=!ok; if(ok)vis++;
+      }});
+      g.hidden=!vis; shown+=vis;
+    }});
+    none.hidden=shown>0;
+    btns.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false')}});
+    var u=new URL(location);u.searchParams.delete('q');if(q.value)u.searchParams.set('q',q.value);u.hash=cat?'#'+cat:'';
+    history.replaceState(null,'',u);
+  }}
+  btns.forEach(function(b){{b.addEventListener('click',function(){{cat=b.dataset.cat;apply()}})}});
+  q.addEventListener('input',apply);
+  var p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
+  if(location.hash){{var h=location.hash.slice(1);if(btns.some(function(b){{return b.dataset.cat===h}}))cat=h;}}
+  apply();
+}})();
+</script>
+
 </body>
 </html>
 """
