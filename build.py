@@ -96,7 +96,7 @@ def paper_page(p, css):
         author_line += f'<p class="inst">{e("; ".join(insts))}</p>'
 
     abstract = "".join(f"<p>{e(par)}</p>" for par in p["abstract"].split("\n\n"))
-    btns = [f'<a class="btn" href="{e(pdf)}">{icon("pdf")}PDF</a>']
+    btns = [f'<a class="btn" href="{e(pdf)}" target="_blank" rel="noopener">{icon("pdf")}PDF</a>']
     if p.get("doi"):
         btns.append(f'<button type="button" class="btn doi-copy" data-doi="{e(p["doi"])}" title="Copy DOI: {e(p["doi"])}">{icon("doi")}<span>DOI</span></button>')
     if p.get("code"):
