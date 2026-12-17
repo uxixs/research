@@ -81,7 +81,7 @@ footer a{color:var(--mu)}
 .count{font-size:13.5px;color:var(--mu);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .list .paper-card{border-bottom:1px solid #ecebe6}
 .meta .tags{display:inline-flex;gap:8px;margin-right:2px}
-.meta .tags::before{content:none!important}
+.meta .tags::before,.meta .tag::before{content:none!important;margin:0!important}
 .tag{font:12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);cursor:pointer;letter-spacing:0;padding:2px 0;border-bottom:1px dotted #b9c4d6}
 .tag.on{color:#fff;background:var(--ln);border-bottom-color:var(--ln);padding:2px 4px;border-radius:2px}
 #none{color:var(--mu);font-style:italic;margin:24px 0 0}
@@ -101,6 +101,7 @@ footer a{color:var(--mu)}
 @media (max-width:600px){
   body{font-size:16px}
   .wrap{padding:0 18px}
+  footer{padding-left:18px;padding-right:18px}
   .bar{padding-top:16px}.bar .wrap{padding-bottom:10px}
   .bar nav a{margin-left:12px;font-size:14px}
   .hero{padding-top:18px}
