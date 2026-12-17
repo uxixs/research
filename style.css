@@ -52,9 +52,10 @@ footer a{color:var(--mu)}
   -webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/10px}
 .count{font-size:13.5px;color:var(--mu);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .list .paper-card{border-bottom:1px solid #ecebe6}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{font:12.5px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);border:1px solid #cfd8e6;border-radius:3px;padding:3px 5px;cursor:pointer;letter-spacing:0}
-.tag.on{background:var(--ln);color:#fff;border-color:var(--ln)}
+.meta .tags{display:inline-flex;gap:8px;margin-right:2px}
+.meta .tags::before{content:none!important}
+.tag{font:12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ln);cursor:pointer;letter-spacing:0;padding:2px 0;border-bottom:1px dotted #b9c4d6}
+.tag.on{color:#fff;background:var(--ln);border-bottom-color:var(--ln);padding:2px 4px;border-radius:2px}
 #none{color:var(--mu);font-style:italic;margin:24px 0 0}
 .lead{color:var(--fg2);margin:8px 0 0;font-size:14.5px}
 .archbox{margin:18px 0 0}
@@ -69,3 +70,19 @@ footer a{color:var(--mu)}
 .subj li.empty{color:#9a9a9a}.subj li.empty b{color:#a8a8a8}
 [hidden]{display:none!important}
 @media (min-width:900px){.wide main.wrap,.wide .bar .wrap{max-width:920px}.wide footer{max-width:920px}}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .bar{padding-top:16px}.bar .wrap{padding-bottom:10px}
+  .bar nav a{margin-left:12px;font-size:14px}
+  .hero{padding-top:18px}
+  .paper-card{padding:14px 0 15px}
+  .paper-card .t{font-size:16.5px;line-height:1.32}
+  .paper-card .x{font-size:14.5px;line-height:1.5;-webkit-line-clamp:2;margin-top:5px}
+  .meta{font-size:12.5px;margin-top:7px}
+  .count{margin-top:20px}
+  .head{padding-top:24px}
+  .head h1{font-size:22px}
+  .card{margin-top:26px}
+  .abstract p{font-size:15.5px;line-height:1.6}
+}

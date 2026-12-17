@@ -194,15 +194,12 @@ def index_page(css):
         hay = e((p["title"] + " " + p["abstract"] + " " + " ".join(p.get("keywords", []))).lower(), quote=True)
         codes = p.get("subjects", [])
         tags = "".join(f'<span class="tag" data-s="{c}" title="{e(SUBJ.get(c, c))}">{c}</span>' for c in codes)
-        meta_bits = [f'{MONTHS[p["month"]]} {p["year"]}', e(p.get("venue") or "Preprint")]
-        if p.get("doi"):
-            meta_bits.append("DOI " + e(p["doi"]))
+        meta_bits = [f'{MONTHS[p["month"]][:3]} {p["year"]}', e(p.get("venue") or "Preprint")]
         items.append(
             f'<article class="paper-card" data-text="{hay}" data-s="{" ".join(codes)}">'
             f'<a class="t" href="{p["id"]}/">{e(p["title"])}</a>'
             f'<p class="x">{e(first)}</p>'
-            f'<div class="tags">{tags}</div>'
-            f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></article>'
+            f'<div class="meta"><span class="tags">{tags}</span>{"".join(f"<span>{m}</span>" for m in meta_bits)}</div></article>'
         )
     items.append("</div>")
     js = """<script>
