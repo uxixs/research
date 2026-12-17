@@ -184,7 +184,7 @@ def index_page(css):
                 f'<option value="{c}">{c} &mdash; {e(n)} ({cnt[c]})</option>' for c, n in used) + "</optgroup>")
     items = [
         '<div class="tools"><input id="q" type="search" placeholder="Search titles and abstracts" aria-label="Search papers" autocomplete="off">'
-        f'<div class="filters"><label for="s">Subject</label><select id="s">{"".join(opts)}</select></div></div>',
+        f'<select id="s" aria-label="Subject">{"".join(opts)}</select></div>',
         f'<p class="count" id="count">{len(PAPERS)} papers</p>',
         '<p id="none" hidden>No matching papers.</p>',
         '<div class="list">',

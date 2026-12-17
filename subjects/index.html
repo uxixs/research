@@ -59,13 +59,16 @@ pre{font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#
 footer{max-width:680px;margin:48px auto 0;padding:14px 22px 56px;font-size:14px;color:var(--mu)}
 footer a{color:var(--mu)}
 .katex{font-size:1.04em}
-.tools{margin:20px 0 0}
-#q{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:#fff;color:var(--fg);outline:none;-webkit-appearance:none}
+.tools{margin:20px 0 0;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:601px){.tools{grid-template-columns:1fr 260px}}
+#q,#s{box-sizing:border-box;width:100%;height:42px;margin:0;font:inherit;font-size:16px;line-height:1.2;color:var(--fg);
+  background-color:#fff;border:1px solid var(--rule);border-radius:3px;outline:none;-webkit-appearance:none;appearance:none}
+#q{padding:0 12px}
+#s{padding:0 32px 0 12px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:10px}
+#q::placeholder{color:#9a968d}
 #q:focus,#s:focus{border-color:#a9a397}
-.filters{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:15px}
-.filters label{font-variant:small-caps;letter-spacing:.06em;color:var(--mu)}
-#s{flex:1;min-width:0;font:inherit;font-size:15px;padding:6px 28px 6px 10px;border:1px solid var(--rule);border-radius:3px;color:var(--fg);max-width:100%;
-  -webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a7a7a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/10px}
 .count{font-size:13.5px;color:var(--mu);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .list .paper-card{border-bottom:1px solid #ecebe6}
 .meta .tags{display:inline-flex;gap:8px;margin-right:2px}
